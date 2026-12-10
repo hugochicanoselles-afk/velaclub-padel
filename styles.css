@@ -292,7 +292,7 @@ figcaption { font-size: .78rem; color: var(--gris); margin-top: .8rem; letter-sp
 
 /* ---------- CÓMO SE HACE (horizontal) ---------- */
 .como { position: relative; background: var(--verde); color: var(--marfil); height: 460vh; }
-.como__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--aviso-h) + 64px); }
+.como__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding-top: calc(var(--aviso-h) + 84px); }
 .como__cabecera { padding: 0 var(--margen); margin-bottom: clamp(1.5rem, 4vh, 3rem); display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 3rem; }
 .como__cabecera .etiqueta { width: 100%; margin-bottom: .6rem; }
 .como .display { color: var(--marfil); }
@@ -302,7 +302,7 @@ figcaption { font-size: .78rem; color: var(--gris); margin-top: .8rem; letter-sp
 @keyframes empuja { 50% { transform: translateX(6px); } }
 .como__track { display: flex; gap: clamp(1.5rem, 3vw, 3rem); padding: 0 var(--margen); width: max-content; will-change: transform; }
 .paso { width: clamp(280px, 30vw, 440px); flex: none; }
-.paso__img { aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 1.3rem; max-height: 48vh; background: var(--verde-hondo); }
+.paso__img { aspect-ratio: 4 / 5; overflow: hidden; margin-bottom: 1.3rem; max-height: 40vh; background: var(--verde-hondo); }
 .paso__img img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) contrast(1.02); transition: transform 1.2s var(--ease); }
 .paso:hover .paso__img img { transform: scale(1.04); }
 .paso__num { font-family: var(--serif); font-style: italic; font-size: 1.2rem; color: var(--oro); margin: 0 0 .2rem; border-top: 1px solid rgba(201,162,75,.5); padding-top: .8rem; }
