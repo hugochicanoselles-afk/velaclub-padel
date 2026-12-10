@@ -76,6 +76,8 @@ em { font-style: italic; }
 }
 .display em { font-style: italic; color: var(--oro-oscuro); }
 .display--md { font-size: clamp(2.6rem, 6vw, 5.6rem); }
+.display--md, .display:not(.display--sm) { margin-bottom: .38em; }
+.hero__titular { margin-bottom: 2rem; }
 .display--sm { font-size: clamp(2rem, 3.6vw, 3.2rem); }
 .entradilla { font-family: var(--serif); font-size: clamp(1.25rem, 1.9vw, 1.6rem); line-height: 1.35; color: #2b2b26; max-width: 34ch; }
 .nota-sim { font-size: .82rem; color: var(--gris); max-width: 52ch; }
