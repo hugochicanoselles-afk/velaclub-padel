@@ -179,8 +179,9 @@ em { font-style: italic; }
 .hero__velo {
   position: absolute; inset: 0;
   background:
+    linear-gradient(0deg, rgba(17,17,17,.16), rgba(17,17,17,.16)),
     linear-gradient(180deg, rgba(17,17,17,.55) 0%, rgba(17,17,17,.05) 28%, rgba(17,17,17,.0) 45%, rgba(17,17,17,.55) 78%, rgba(17,17,17,.82) 100%),
-    linear-gradient(90deg, rgba(27,44,16,.55) 0%, rgba(27,44,16,0) 60%);
+    linear-gradient(90deg, rgba(27,44,16,.62) 0%, rgba(27,44,16,.12) 55%, rgba(27,44,16,0) 75%);
 }
 .hero__contenido {
   position: absolute; left: var(--margen); right: var(--margen); bottom: clamp(5.5rem, 11vh, 8rem);
@@ -590,6 +591,8 @@ figcaption { font-size: .78rem; color: var(--gris); margin-top: .8rem; letter-sp
   .hero { min-height: 560px; }
   .hero__contenido { bottom: 5.2rem; }
   .hero__titular { font-size: clamp(3rem, 15vw, 4.6rem); margin-bottom: 1.3rem; }
+  .hero__contenido .etiqueta { font-size: .6rem; letter-spacing: .16em; gap: .6rem; margin-bottom: 1rem; }
+  .hero__contenido .etiqueta::before { width: 1.4rem; }
   .hero__sub { font-size: .92rem; }
   .hero__botones { gap: 1rem 1.4rem; }
   .hero__fases { top: auto; bottom: 1.2rem; left: var(--margen); right: auto; grid-auto-flow: column; gap: .5rem; }
@@ -630,4 +633,11 @@ figcaption { font-size: .78rem; color: var(--gris); margin-top: .8rem; letter-sp
   .como__track { width: auto; overflow-x: auto; scroll-snap-type: x mandatory; transform: none !important; padding-bottom: 1.5rem; }
   .paso { scroll-snap-align: start; }
   .como__barra { display: none; }
+}
+
+/* Cifras de forma moderna (lining) en los números importantes */
+.num, .contador, .cifras strong, .precio__cifra, .tarjeta__dato, .evento__dia,
+.paso__num, .caja-verde__num, .prenda__precio, .hero__fases span, .hero__fase, .modal h2 em, .resumen tr.total td {
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
 }
