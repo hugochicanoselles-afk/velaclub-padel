@@ -75,6 +75,7 @@ p{margin:0 0 1em}
 /* secciones */
 section{padding:clamp(4rem,9vw,7rem) clamp(1.2rem,4vw,3rem)}
 section>*{max-width:var(--ancho);margin-left:auto;margin-right:auto}
+.hero>.hero__media{max-width:none;margin:0}
 
 /* 2. pruebas */
 .pruebas{padding-top:2.2rem;padding-bottom:2.2rem;background:var(--verde);color:var(--marfil)}
