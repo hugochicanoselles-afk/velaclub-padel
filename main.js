@@ -358,7 +358,7 @@
       case "factura":
         return '<h2 id="modalTitulo">Factura del pedido <em>1027</em></h2>' + AVISO_SIM +
           '<table class="resumen"><tbody>' +
-          '<tr><th scope="row">Cliente</th><td>Jose (usuario de demostración)</td></tr>' +
+          '<tr><th scope="row">Cliente</th><td>José (usuario de demostración)</td></tr>' +
           '<tr><th scope="row">Producto</th><td>Pala VELA Control n.º 007/100</td></tr>' +
           '<tr><th scope="row">Envío</th><td>Incluido</td></tr>' +
           '<tr><th scope="row">Garantía</th><td>Hasta el 15/03/2030</td></tr>' +
