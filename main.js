@@ -1,275 +1,114 @@
 /* =========================================================
-   VELA CLUB · comportamiento de la web
+   VELA CLUB · comportamiento de la web (landing)
    Proyecto académico: tienda simulada, no se cobra nada.
    ========================================================= */
 (function () {
   "use strict";
-
   document.documentElement.classList.add("js");
-  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
-  /* ---------- Altura del aviso académico ---------- */
+  /* Altura del aviso académico */
   var aviso = $("#aviso");
-  function medirAviso() {
-    if (aviso) document.documentElement.style.setProperty("--aviso-h", aviso.offsetHeight + "px");
+  function medirAviso() { if (aviso) document.documentElement.style.setProperty("--aviso-h", aviso.offsetHeight + "px"); }
+  medirAviso(); window.addEventListener("resize", medirAviso);
+
+  /* Navegación y barra fija */
+  var nav = $("#nav"), hero = $("#inicio"), barra = $("#barra"), cierre = $(".cierre");
+  function alScroll() {
+    var y = window.scrollY, lim = hero ? hero.offsetHeight - 120 : 200;
+    nav.classList.toggle("is-solida", y > lim);
+    if (barra) {
+      var finCerca = cierre && cierre.getBoundingClientRect().top < window.innerHeight;
+      barra.classList.toggle("is-visible", y > lim && !finCerca);
+    }
   }
-  medirAviso();
-  window.addEventListener("resize", medirAviso);
+  alScroll(); window.addEventListener("scroll", alScroll, { passive: true });
 
-  /* ---------- Navegación ---------- */
-  var nav = $("#nav");
-  var hero = $("#inicio");
-  var burger = $("#burger");
-  var menu = $("#menu");
-
-  function estadoNav() {
-    var limite = hero ? hero.offsetHeight - 140 : 200;
-    nav.classList.toggle("is-solida", window.scrollY > limite);
-  }
-  estadoNav();
-  window.addEventListener("scroll", estadoNav, { passive: true });
-
-  function cerrarMenu() {
-    menu.classList.remove("is-abierto");
-    nav.classList.remove("menu-abierto");
-    burger.setAttribute("aria-expanded", "false");
-    burger.setAttribute("aria-label", "Abrir el menú");
-  }
-  burger.addEventListener("click", function () {
-    var abierto = menu.classList.toggle("is-abierto");
-    nav.classList.toggle("menu-abierto", abierto);
-    burger.setAttribute("aria-expanded", abierto ? "true" : "false");
-    burger.setAttribute("aria-label", abierto ? "Cerrar el menú" : "Abrir el menú");
-  });
-  $$("a", menu).forEach(function (a) { a.addEventListener("click", cerrarMenu); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrarMenu(); });
-
-  /* Enlace activo según la sección visible */
-  if ("IntersectionObserver" in window) {
-    var enlaces = $$(".nav__menu a");
-    var ioNav = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (en.isIntersecting) {
-          enlaces.forEach(function (a) { a.classList.toggle("is-actual", a.getAttribute("href") === "#" + en.target.id); });
-        }
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    enlaces.forEach(function (a) { var s = $(a.getAttribute("href")); if (s) ioNav.observe(s); });
-  }
-
-  /* ---------- HERO: vídeo por fases con fundido ---------- */
+  /* HERO: vídeo por fases con fundido. Siempre en silencio y con botón de pausa. */
   var CLIPS = [
-    { nombre: "El mar", start: 0,
-      sd: "https://videos.pexels.com/video-files/28620123/12434930_1280_720_60fps.mp4",
-      hd: "https://videos.pexels.com/video-files/28620123/12434931_1920_1080_60fps.mp4",
-      poster: "https://images.pexels.com/videos/28620123/pexels-photo-28620123.jpeg?auto=compress&cs=tinysrgb&w=1440" },
-    { nombre: "El vino", start: 0.4,
-      sd: "https://videos.pexels.com/video-files/19826636/19826636-hd_1280_720_24fps.mp4",
-      hd: "https://videos.pexels.com/video-files/19826636/19826636-hd_1920_1080_24fps.mp4",
-      poster: "https://images.pexels.com/videos/19826636/alcohol-alcoholic-calyx-drink-19826636.jpeg?auto=compress&cs=tinysrgb&w=1440" },
-    { nombre: "Las tapas", start: 1,
-      sd: "https://videos.pexels.com/video-files/37326564/15810048_1280_720_30fps.mp4",
-      hd: "https://videos.pexels.com/video-files/37326564/15810049_1920_1080_30fps.mp4",
-      poster: "https://images.pexels.com/videos/37326564/pexels-photo-37326564.jpeg?auto=compress&cs=tinysrgb&w=1440" },
-    { nombre: "El pádel", start: 0,
-      sd: "https://videos.pexels.com/video-files/33444758/14232217_1280_720_30fps.mp4",
-      hd: "https://videos.pexels.com/video-files/33444758/14232218_1920_1080_30fps.mp4",
-      poster: "https://images.pexels.com/videos/33444758/pexels-photo-33444758.jpeg?auto=compress&cs=tinysrgb&w=1440" }
+    { nombre: "El mar", frase: "De aquí venimos.", start: 0,
+      src: "https://videos.pexels.com/video-files/28620123/12434930_1280_720_60fps.mp4",
+      poster: "https://images.pexels.com/videos/28620123/pexels-photo-28620123.jpeg?auto=compress&cs=tinysrgb&w=1280" },
+    { nombre: "El vino", frase: "El partido no acaba en la pista.", start: 0.4,
+      src: "https://videos.pexels.com/video-files/19826636/19826636-hd_1280_720_24fps.mp4",
+      poster: "https://images.pexels.com/videos/19826636/alcohol-alcoholic-calyx-drink-19826636.jpeg?auto=compress&cs=tinysrgb&w=1280" },
+    { nombre: "Las tapas", frase: "Ni la sobremesa.", start: 1,
+      src: "https://videos.pexels.com/video-files/37326564/15810048_1280_720_30fps.mp4",
+      poster: "https://images.pexels.com/videos/37326564/pexels-photo-37326564.jpeg?auto=compress&cs=tinysrgb&w=1280" },
+    { nombre: "El pádel", frase: "Y se juega con la cabeza.", start: 0,
+      src: "https://videos.pexels.com/video-files/33444758/14232217_1280_720_30fps.mp4",
+      poster: "https://images.pexels.com/videos/33444758/pexels-photo-33444758.jpeg?auto=compress&cs=tinysrgb&w=1280" }
   ];
   var FASE_MS = 5200;
-
-  var vA = $("#vidA"), vB = $("#vidB");
-  var faseTexto = $("#faseTexto"), faseNum = $("#faseNum"), faseNombre = $("#faseNombre");
-  var fasesLi = $$(".hero__fases li");
-  var btnPausa = $("#pausa");
-  var conexion = navigator.connection || {};
-  var usarHD = !conexion.saveData &&
-    Math.max(window.screen.width, window.screen.height) * (window.devicePixelRatio || 1) >= 2400;
-
-  var actual = 0, activo = vA, inactivo = vB;
-  var temporizador = null, inicioFase = 0, restante = FASE_MS, pausado = false;
+  var vA = $("#vidA"), vB = $("#vidB"), btnPausa = $("#pausa");
+  var faseBox = $(".hero__fase"), faseNum = $("#faseNum"), faseNombre = $("#faseNombre"), faseFrase = $("#faseFrase");
+  var barras = $$(".hero__barras i");
+  var actual = 0, activo = vA, inactivo = vB, temporizador = null, inicioFase = 0, restante = FASE_MS, pausado = false;
   hero.style.setProperty("--fase-ms", FASE_MS + "ms");
 
-  function fuente(clip) { return usarHD ? clip.hd : clip.sd; }
-
-  function cargar(video, clip) {
-    video.poster = clip.poster;
-    if (video.getAttribute("src") !== fuente(clip)) {
-      video.src = fuente(clip);
-      video.load();
-    }
+  function cargar(v, c) { v.poster = c.poster; if (v.getAttribute("src") !== c.src) { v.src = c.src; v.load(); } }
+  function reproducir(v, c) {
+    try { if (v.readyState >= 1 && c.start) v.currentTime = c.start; } catch (e) {}
+    var p = v.play(); if (p && p.catch) p.catch(function () {});
   }
-
-  function reproducir(video, clip) {
-    try { if (video.readyState >= 1 && clip.start) video.currentTime = clip.start; } catch (e) {}
-    var p = video.play();
-    if (p && p.catch) p.catch(function () { /* sin autoplay: se queda el póster */ });
-  }
-
-  function pintarFase(i) {
-    faseTexto.classList.add("is-cambiando");
+  function pintar(i) {
+    faseBox.classList.add("is-cambiando");
     setTimeout(function () {
-      faseNum.textContent = "0" + (i + 1);
-      faseNombre.textContent = CLIPS[i].nombre;
-      faseTexto.classList.remove("is-cambiando");
-    }, 350);
-    fasesLi.forEach(function (li, k) {
-      li.classList.remove("is-activa");
-      li.classList.toggle("is-hecha", k < i);
-      void li.offsetWidth; // reinicia la animación de progreso
-    });
-    fasesLi[i].classList.add("is-activa");
+      faseNum.textContent = "0" + (i + 1); faseNombre.textContent = CLIPS[i].nombre; faseFrase.textContent = CLIPS[i].frase;
+      faseBox.classList.remove("is-cambiando");
+    }, 300);
+    barras.forEach(function (b, k) { b.classList.remove("is-activa"); b.classList.toggle("is-hecha", k < i); void b.offsetWidth; });
+    barras[i].classList.add("is-activa");
   }
-
-  function programar(ms) {
-    clearTimeout(temporizador);
-    inicioFase = Date.now();
-    restante = ms;
-    temporizador = setTimeout(siguiente, ms);
-  }
-
+  function programar(ms) { clearTimeout(temporizador); inicioFase = Date.now(); restante = ms; temporizador = setTimeout(siguiente, ms); }
   function siguiente() {
-    var nuevo = (actual + 1) % CLIPS.length;
-    var entra = inactivo, sale = activo;
-    cargar(entra, CLIPS[nuevo]);
-    reproducir(entra, CLIPS[nuevo]);
-    entra.classList.add("is-activo");
-    sale.classList.remove("is-activo");
-    activo = entra; inactivo = sale; actual = nuevo;
-    pintarFase(nuevo);
-    programar(FASE_MS);
-    // Cuando termine el fundido, prepara el siguiente clip en el vídeo que ha salido
-    setTimeout(function () {
-      sale.pause();
-      cargar(sale, CLIPS[(actual + 1) % CLIPS.length]);
-    }, 1800);
+    var n = (actual + 1) % CLIPS.length, entra = inactivo, sale = activo;
+    cargar(entra, CLIPS[n]); reproducir(entra, CLIPS[n]);
+    entra.classList.add("is-activo"); sale.classList.remove("is-activo");
+    activo = entra; inactivo = sale; actual = n; pintar(n); programar(FASE_MS);
+    setTimeout(function () { sale.pause(); cargar(sale, CLIPS[(actual + 1) % CLIPS.length]); }, 1600);
   }
-
-  function arrancar() {
-    pausado = false;
-    hero.classList.remove("is-pausado");
-    reproducir(activo, CLIPS[actual]);
-    programar(restante);
-    btnPausa.setAttribute("aria-pressed", "false");
-    btnPausa.setAttribute("aria-label", "Pausar el vídeo");
-    $(".hero__pausa-txt", btnPausa).textContent = "Pausar";
-  }
-
-  function parar() {
-    pausado = true;
-    hero.classList.add("is-pausado");
-    clearTimeout(temporizador);
-    restante = Math.max(600, restante - (Date.now() - inicioFase));
-    activo.pause();
-    btnPausa.setAttribute("aria-pressed", "true");
-    btnPausa.setAttribute("aria-label", "Reproducir el vídeo");
-    $(".hero__pausa-txt", btnPausa).textContent = "Reproducir";
-  }
-
+  function arrancar() { pausado = false; hero.classList.remove("is-pausado"); reproducir(activo, CLIPS[actual]); programar(restante);
+    btnPausa.setAttribute("aria-pressed", "false"); btnPausa.setAttribute("aria-label", "Pausar el vídeo"); }
+  function parar() { pausado = true; hero.classList.add("is-pausado"); clearTimeout(temporizador);
+    restante = Math.max(600, restante - (Date.now() - inicioFase)); activo.pause();
+    btnPausa.setAttribute("aria-pressed", "true"); btnPausa.setAttribute("aria-label", "Reproducir el vídeo"); }
   if (vA && vB) {
-    [vA, vB].forEach(function (v) {
-      v.muted = true; v.defaultMuted = true; v.setAttribute("muted", ""); v.playsInline = true; v.loop = true;
-    });
-    cargar(vA, CLIPS[0]);
-    cargar(vB, CLIPS[1]);
-    pintarFase(0);
-
-    if (reducido) {
-      // Movimiento reducido: sin reproducción automática
-      parar();
-      restante = FASE_MS;
-    } else {
-      arrancar();
-    }
-
+    [vA, vB].forEach(function (v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true; });
+    cargar(vA, CLIPS[0]); cargar(vB, CLIPS[1]); pintar(0); arrancar();
     btnPausa.addEventListener("click", function () { pausado ? arrancar() : parar(); });
-
     document.addEventListener("visibilitychange", function () {
-      if (document.hidden && !pausado) { activo.pause(); }
-      else if (!document.hidden && !pausado) { reproducir(activo, { start: 0 }); }
+      if (document.hidden && !pausado) activo.pause(); else if (!document.hidden && !pausado) reproducir(activo, { start: 0 });
     });
   }
 
-  /* ---------- Revelado al hacer scroll ---------- */
-  var revelables = $$("[data-reveal]");
+  /* Aparición suave al hacer scroll */
+  var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $$(".pala__texto, .incluye__lista li, .pasos li, .prenda, .riesgo__grid>div, .club__texto").forEach(function (el) { el.setAttribute("data-reveal", ""); });
+  var rev = $$("[data-reveal]");
   if ("IntersectionObserver" in window && !reducido) {
-    var io = new IntersectionObserver(function (entradas) {
-      entradas.forEach(function (en) {
-        if (en.isIntersecting) { en.target.classList.add("is-visible"); io.unobserve(en.target); }
-      });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
-    revelables.forEach(function (el, i) {
-      el.style.transitionDelay = ((i % 4) * 0.07) + "s";
-      io.observe(el);
-    });
-  } else {
-    revelables.forEach(function (el) { el.classList.add("is-visible"); });
-  }
+    var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+    rev.forEach(function (el, i) { el.style.transitionDelay = ((i % 3) * 0.08) + "s"; io.observe(el); });
+  } else rev.forEach(function (el) { el.classList.add("is-visible"); });
 
-  /* ---------- Cómo se hace: scroll horizontal ---------- */
-  var como = $("#como"), track = $("#comoTrack"), barra = $("#comoBarra");
-  var horizontal = false;
-
-  function prepararComo() {
-    horizontal = !reducido && window.innerWidth > 900;
-    if (!horizontal) { como.style.height = ""; track.style.transform = ""; return; }
-    var extra = track.scrollWidth - window.innerWidth;
-    como.style.height = (Math.max(0, extra) + window.innerHeight * 1.15) + "px";
-    moverComo();
-  }
-  function moverComo() {
-    if (!horizontal) return;
-    var r = como.getBoundingClientRect();
-    var recorrido = como.offsetHeight - window.innerHeight;
-    var p = Math.min(1, Math.max(0, -r.top / (recorrido || 1)));
-    var extra = Math.max(0, track.scrollWidth - window.innerWidth);
-    track.style.transform = "translate3d(" + (-p * extra) + "px,0,0)";
-    if (barra) barra.style.transform = "scaleX(" + p + ")";
-  }
-  window.addEventListener("scroll", function () { window.requestAnimationFrame(moverComo); }, { passive: true });
-  window.addEventListener("resize", prepararComo);
-  window.addEventListener("load", prepararComo);
-  prepararComo();
-
-  /* ---------- Interludio: parallax suave ---------- */
-  var interImg = $(".interludio img");
-  if (interImg && !reducido) {
-    window.addEventListener("scroll", function () {
-      window.requestAnimationFrame(function () {
-        var r = interImg.parentElement.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        var p = (r.top + r.height) / (window.innerHeight + r.height);
-        interImg.style.transform = "translate3d(0," + (-(1 - p) * 14) + "%,0)";
-      });
-    }, { passive: true });
-  }
-
-  /* ---------- Edición 001: rejilla de números ---------- */
+  /* Edición 001: rejilla de números */
   var RESERVADOS = [1, 7, 10, 12, 23, 31, 33, 44, 50, 58, 66, 77, 88, 99, 100]; // demostración
-  var rejilla = $("#rejilla");
-  var tres = function (n) { return ("00" + n).slice(-3); };
+  var rejilla = $("#rejilla"), tres = function (n) { return ("00" + n).slice(-3); };
   if (rejilla) {
     var frag = document.createDocumentFragment();
     for (var n = 1; n <= 100; n++) {
-      var b = document.createElement("button");
-      var reservado = RESERVADOS.indexOf(n) !== -1;
-      b.type = "button";
-      b.className = "num" + (reservado ? " is-reservado" : "") + (n === 7 ? " num--007" : "");
-      b.textContent = tres(n);
-      b.dataset.numero = tres(n);
-      b.setAttribute("aria-label", "Número " + tres(n) + (reservado ? ", reservado (demo)" : ", libre"));
-      if (reservado) b.dataset.reservado = "1";
+      var b = document.createElement("button"), res = RESERVADOS.indexOf(n) !== -1;
+      b.type = "button"; b.className = "num" + (res ? " is-reservado" : ""); b.textContent = tres(n); b.dataset.numero = tres(n);
+      b.setAttribute("aria-label", "Número " + tres(n) + (res ? ", reservado (demo)" : ", libre"));
+      if (res) b.dataset.reservado = "1";
       frag.appendChild(b);
     }
     rejilla.appendChild(frag);
-    var libres = $("#libres"); if (libres) libres.textContent = 100 - RESERVADOS.length;
+    $("#libres").textContent = 100 - RESERVADOS.length;
     rejilla.addEventListener("click", function (e) {
-      var btn = e.target.closest(".num");
-      if (!btn) return;
-      if (btn.dataset.reservado) abrir(contenidoReservado(btn.dataset.numero));
-      else abrir(contenidoSim("reserva", { numero: btn.dataset.numero }));
+      var btn = e.target.closest(".num"); if (!btn) return;
+      if (btn.dataset.reservado) abrir(contenidoReservado(btn.dataset.numero)); else abrir(contenidoSim("reserva", { numero: btn.dataset.numero }));
     });
   }
 
@@ -330,7 +169,7 @@
           filasLegalesPala() +
           '<tr class="total"><th scope="row">Hoy pagarías</th><td>50 € de señal</td></tr>' +
           '</tbody></table>' +
-          '<p style="margin-top:1rem">En la tienda real, la preventa empieza con la apertura del 1 de marzo de 2027. La edición no se reedita.</p>' + BOTON_OK;
+          '<p style="margin-top:1rem">En la tienda real, la preventa empieza en febrero de 2027, antes de la apertura del 1 de marzo. La edición no se reedita.</p>' + BOTON_OK;
 
       case "ropa":
         var precio = parseFloat(datos.precio || "0");

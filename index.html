@@ -4,579 +4,294 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>VELA CLUB · Pala VELA Control, hecha en España y numerada (proyecto académico)</title>
-  <meta name="description" content="VELA CLUB: pala de pádel de control hecha en España, en ediciones numeradas de 100 unidades. Ropa de lino y un club con un evento al mes. Proyecto académico de Simulación Empresarial: tienda simulada, no se vende ni se cobra nada.">
+  <meta name="description" content="Pala de pádel de control hecha en España, en ediciones numeradas de 100. Pruébala en tu club antes de decidir. Proyecto académico de Simulación Empresarial: tienda simulada, no se vende ni se cobra nada.">
   <meta name="theme-color" content="#284019">
-  <meta name="robots" content="index, follow">
-
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:site_name" content="VELA CLUB">
   <meta property="og:title" content="VELA CLUB · Hecha en España. Numerada. Tuya.">
-  <meta property="og:description" content="Pala VELA Control: ediciones numeradas de 100 unidades. Proyecto académico de Simulación Empresarial: tienda simulada.">
+  <meta property="og:description" content="Pala VELA Control: ediciones numeradas de 100 unidades. Proyecto académico: tienda simulada.">
   <meta property="og:image" content="img/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Pala VELA Control apoyada en el cristal de una pista frente al Mediterráneo al atardecer (imagen generada con IA)">
   <meta name="twitter:card" content="summary_large_image">
-
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://videos.pexels.com" crossorigin>
   <link rel="preconnect" href="https://images.pexels.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<!-- Aviso permanente: proyecto académico -->
 <div class="aviso" id="aviso" role="note">
-  <span class="aviso__punto" aria-hidden="true"></span>
   <p><strong>Proyecto académico de Simulación Empresarial</strong> · Tienda simulada: no se vende ni se cobra nada</p>
 </div>
 
 <header class="nav" id="nav">
   <a class="nav__marca" href="#inicio" aria-label="VELA CLUB, volver al inicio">
-    <img class="nav__hoja nav__hoja--claro" src="img/hoja-marfil.png" alt="" width="40" height="44">
-    <img class="nav__hoja nav__hoja--oscuro" src="img/hoja.png" alt="" width="40" height="44">
-    <span class="nav__nombre">VELA&nbsp;CLUB</span>
+    <img class="nav__hoja nav__hoja--claro" src="img/hoja-marfil.png" alt="" width="34" height="38">
+    <img class="nav__hoja nav__hoja--oscuro" src="img/hoja.png" alt="" width="34" height="38">
+    <span>VELA&nbsp;CLUB</span>
   </a>
-  <nav class="nav__menu" id="menu" aria-label="Principal">
+  <nav class="nav__menu" aria-label="Principal">
     <a href="#pala">La pala</a>
-    <a href="#como">Cómo se hace</a>
-    <a href="#edicion">Edición 001</a>
-    <a href="#ropa">Ropa</a>
+    <a href="#numero">Tu número</a>
     <a href="#club">El Club</a>
-    <a href="#area">Área de cliente</a>
-    <a href="#contacto">Contacto</a>
+    <a href="#preguntas">Preguntas</a>
   </nav>
-  <button class="boton boton--nav" type="button" data-sim="pala">Reservar</button>
-  <button class="nav__burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú">
-    <span></span><span></span>
-  </button>
+  <a class="boton boton--nav" href="#numero">Reservar</a>
 </header>
 
 <main id="contenido">
 
-<!-- ============ HERO ============ -->
+<!-- 1. PROMESA -->
 <section class="hero" id="inicio" aria-label="Presentación">
   <div class="hero__media" aria-hidden="true">
-    <video class="hero__video is-activo" id="vidA" muted playsinline preload="auto" poster="https://images.pexels.com/videos/28620123/pexels-photo-28620123.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1440"></video>
+    <video class="hero__video is-activo" id="vidA" muted playsinline autoplay preload="auto"></video>
     <video class="hero__video" id="vidB" muted playsinline preload="auto"></video>
     <div class="hero__velo"></div>
   </div>
 
   <div class="hero__contenido">
-    <p class="hero__fase" id="faseTexto" aria-live="polite"><span id="faseNum">01</span> · <span id="faseNombre">El mar</span></p>
-    <p class="etiqueta etiqueta--claro">Pala VELA Control · Edición 001 · 100 unidades</p>
-    <h1 class="hero__titular">
-      <span class="linea">Hecha en España.</span>
-      <span class="linea">Numerada.</span>
-      <span class="linea"><em>Tuya.</em></span>
-    </h1>
-    <div class="hero__pie">
-      <p class="hero__sub">Juega con la cabeza. Una pala de control, cien números y un club que se sienta a la mesa después del partido.</p>
-      <div class="hero__botones">
-        <a class="boton boton--oro" href="#edicion">Elegir mi número</a>
-        <a class="enlace-flecha enlace-flecha--claro" href="#pala">Conocer la pala</a>
-      </div>
+    <p class="etiqueta etiqueta--oro">Pala VELA Control · Edición 001</p>
+    <h1 class="hero__titular">Hecha en España.<br>Numerada. <em>Tuya.</em></h1>
+    <p class="hero__sub">La pala de control para quien juega con la cabeza. Solo cien por edición, y la pruebas en tu club antes de decidir.</p>
+    <div class="hero__botones">
+      <a class="boton boton--oro" href="#numero">Elegir mi número · 350&nbsp;€</a>
+      <a class="boton boton--linea" href="#pala">Ver la pala</a>
     </div>
   </div>
 
-  <ol class="hero__fases" aria-label="Fases del vídeo">
-    <li class="is-activa"><span>01</span> El mar<i></i></li>
-    <li><span>02</span> El vino<i></i></li>
-    <li><span>03</span> Las tapas<i></i></li>
-    <li><span>04</span> El pádel<i></i></li>
-  </ol>
-
-  <button class="hero__pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar el vídeo">
-    <span class="icono-pausa" aria-hidden="true"></span><span class="hero__pausa-txt">Pausar</span>
-  </button>
-  <a class="hero__bajar" href="#manifiesto" aria-label="Bajar al manifiesto"><span></span></a>
+  <div class="hero__fase" aria-live="polite">
+    <div class="hero__barras" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p><span id="faseNum">01</span> <strong id="faseNombre">El mar</strong> <span class="hero__frase" id="faseFrase">De aquí venimos.</span></p>
+  </div>
+  <button class="hero__pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar el vídeo"><span class="icono-pausa" aria-hidden="true"></span></button>
 </section>
 
-<!-- ============ MANIFIESTO ============ -->
-<section class="manifiesto" id="manifiesto">
-  <div class="manifiesto__texto">
-    <p class="etiqueta" data-reveal>Nuestro manifiesto</p>
-    <h2 class="display" data-reveal>Juega con<br><em>la cabeza.</em></h2>
-    <div class="manifiesto__cols" data-reveal>
-      <p class="capitular">Nos gusta el pádel tal como se vive aquí: un partido al caer la tarde, una sobremesa larga, el mar cerca. Queríamos una pala que se pareciera a esa forma de vivir: tranquila, bien hecha y sin prisa.</p>
-      <p>Por eso hacemos pocas, las hacemos en España y les ponemos número. No perseguimos la potencia ni el ruido: preferimos el control, el punto exacto, la jugada pensada. Y cuando termina el partido, que empiece lo demás.</p>
-    </div>
-    <p class="firma" data-reveal>— El equipo de VELA CLUB</p>
-  </div>
-  <figure class="manifiesto__foto" data-reveal>
-    <img src="https://images.pexels.com/photos/33517583/pexels-photo-33517583.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200"
-         srcset="https://images.pexels.com/photos/33517583/pexels-photo-33517583.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700 700w, https://images.pexels.com/photos/33517583/pexels-photo-33517583.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200 1200w"
-         sizes="(max-width: 900px) 100vw, 45vw"
-         alt="Velero al atardecer en la bahía de Cádiz, con el sol reflejado en el agua" loading="lazy" decoding="async" width="1200" height="800">
-    <figcaption>Bahía de Cádiz, al caer la tarde.</figcaption>
-  </figure>
-  <ul class="cifras" data-reveal>
-    <li><strong>100</strong><span>palas por edición, de la 001 a la 100</span></li>
-    <li><strong>0</strong><span>reediciones: cuando se acaba, se acaba</span></li>
-    <li><strong>3</strong><span>años de garantía legal</span></li>
-    <li><strong>14</strong><span>días para devolverla, sin explicaciones</span></li>
+<!-- 2. PRUEBAS RÁPIDAS -->
+<section class="pruebas" aria-label="Por qué VELA CLUB">
+  <ul>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 26V8l10-4 10 4v18M11 26v-8h10v8"/></svg><div><strong>Hecha en España</strong><span>Contrato y factura de la fábrica, a la vista</span></div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9h22M5 16h22M5 23h22M11 5l-2 22M23 5l-2 22"/></svg><div><strong>Numerada 001–100</strong><span>Grabada en el marco. La edición no se repite</span></div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="8"/><path d="M19 19l8 8"/></svg><div><strong>Pruébala antes</strong><span>Palas de prueba en tres clubes de Madrid</span></div></li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8z"/><path d="M11 16l4 4 7-8"/></svg><div><strong>3 años de garantía</strong><span>Y 14 días para devolverla</span></div></li>
   </ul>
 </section>
 
-<!-- ============ LA PALA ============ -->
+<!-- 3. EL PRODUCTO -->
 <section class="pala" id="pala">
-  <figure class="pala__foto" data-reveal>
-    <img src="img/pala-mar.jpg" alt="Pala VELA Control, verde y blanca con un pequeño velero dibujado, apoyada en el cristal de una pista frente al mar al atardecer, con dos pelotas a sus pies" width="1080" height="1440" loading="lazy" decoding="async">
-    <figcaption><span class="sello">IA</span> Imagen generada con IA. La pala real se fotografiará con el prototipo.</figcaption>
+  <figure class="pala__foto">
+    <img src="img/pala-mar.jpg" alt="Pala VELA Control, verde y marfil, apoyada en el cristal de una pista frente al mar" width="1080" height="1440" loading="lazy">
+    <figcaption>Imagen orientativa generada con IA. La pala real se fotografiará con el prototipo.</figcaption>
   </figure>
-
-  <div class="pala__info">
-    <p class="etiqueta" data-reveal>La pala · Edición 001</p>
-    <h2 class="display display--md" data-reveal>VELA <em>Control</em></h2>
-    <p class="entradilla" data-reveal>Redonda, de control y pensada para quien prefiere colocar la bola antes que pegarle fuerte. Caras de fibra de carbono, núcleo de goma EVA y un marco reforzado para que dure muchas temporadas.</p>
-
-    <p class="precio" data-reveal><span class="precio__cifra">350&nbsp;€</span> <span class="precio__nota">IVA incluido · envío incluido · sin descuentos</span></p>
-
-    <table class="ficha" data-reveal>
-      <caption class="sr-only">Ficha técnica de la pala VELA Control</caption>
-      <tbody>
-        <tr><th scope="row">Forma</th><td>Redonda, de control</td></tr>
-        <tr><th scope="row">Caras</th><td>Fibra de carbono</td></tr>
-        <tr><th scope="row">Núcleo</th><td>Goma EVA</td></tr>
-        <tr><th scope="row">Marco</th><td>Reforzado</td></tr>
-        <tr><th scope="row">Peso objetivo</th><td>360–370 g <small>(a confirmar con la fábrica)</small></td></tr>
-        <tr><th scope="row">Fabricación</th><td>España</td></tr>
-        <tr><th scope="row">Edición</th><td>Numerada, 100 unidades (001 a 100). No se reedita.</td></tr>
-        <tr><th scope="row">En la caja</th><td>Caja rígida verde con tu número, grip de recambio, muñequera y una nota escrita a mano</td></tr>
-        <tr><th scope="row">Garantía</th><td>3 años (garantía legal)</td></tr>
-        <tr><th scope="row">Club VELA</th><td>Incluido gratis con la pala</td></tr>
-      </tbody>
-    </table>
-
-    <div class="pala__botones" data-reveal>
-      <button class="boton boton--verde" type="button" data-sim="pala">Comprar · 350&nbsp;€</button>
-      <button class="boton boton--linea" type="button" data-sim="reserva">Reservar con señal de 50&nbsp;€</button>
+  <div class="pala__texto">
+    <p class="etiqueta">La pala</p>
+    <h2>Para colocar la bola,<br><em>no para reventarla.</em></h2>
+    <p class="intro">Es redonda, de control y está pensada para el jugador de club que gana los puntos con la cabeza: buscando la esquina, no la pared de fondo.</p>
+    <ul class="ventajas">
+      <li><strong>Perdona más.</strong> El punto dulce queda bajo y centrado.</li>
+      <li><strong>Caras de fibra de carbono</strong> y núcleo de goma EVA.</li>
+      <li><strong>Tu número grabado</strong> en el marco, del 001 al 100.</li>
+      <li><strong>Revisada una a una</strong> antes de salir. Si tiene un defecto, no sale.</li>
+    </ul>
+    <div class="precio">
+      <p class="precio__cifra">350&nbsp;€</p>
+      <p class="precio__nota">IVA y envío incluidos<br>Sin descuentos, nunca</p>
+      <a class="boton boton--verde" href="#numero">Elegir mi número</a>
     </div>
-    <p class="nota-sim" data-reveal>Los botones abren una explicación: esta tienda es una simulación y no se cobra nada.</p>
+    <details class="ficha">
+      <summary>Ficha técnica</summary>
+      <dl>
+        <dt>Forma</dt><dd>Redonda, de control</dd>
+        <dt>Caras</dt><dd>Fibra de carbono</dd>
+        <dt>Núcleo</dt><dd>Goma EVA</dd>
+        <dt>Marco</dt><dd>Reforzado</dd>
+        <dt>Peso objetivo</dt><dd>360–370 g (a confirmar con la fábrica)</dd>
+        <dt>Fabricación</dt><dd>España</dd>
+      </dl>
+    </details>
   </div>
 </section>
 
-<!-- ============ CÓMO SE HACE (scroll horizontal) ============ -->
+<!-- 4. QUÉ INCLUYE (OFERTA) -->
+<section class="incluye" aria-labelledby="incluye-titulo">
+  <div class="incluye__cabecera">
+    <p class="etiqueta etiqueta--oro">Lo que recibes</p>
+    <h2 id="incluye-titulo">Por 350&nbsp;€ no te llevas<br><em>solo una pala.</em></h2>
+  </div>
+  <ol class="incluye__lista">
+    <li><span>01</span>La pala con tu número grabado</li>
+    <li><span>02</span>Caja rígida verde con tu número</li>
+    <li><span>03</span>Grip de recambio y muñequera</li>
+    <li><span>04</span>Una nota escrita a mano</li>
+    <li><span>05</span>Entrada gratis al Club VELA</li>
+    <li><span>06</span>Envío en 24–48 h a la península (estimado)</li>
+  </ol>
+</section>
+
+<!-- 5. TU NÚMERO (ESCASEZ HONESTA) -->
+<section class="numero" id="numero">
+  <div class="numero__texto">
+    <p class="etiqueta">Preventa · Edición 001</p>
+    <h2>Elige <em>tu número.</em></h2>
+    <p>Cien palas, cien números. Reservas el tuyo con una señal de 50&nbsp;€ que se descuenta del precio. Cuando se acaben, la edición se cierra para siempre.</p>
+    <p class="numero__libres"><strong id="libres">85</strong> de 100 libres <span>· datos de demostración</span></p>
+    <p class="leyenda"><span class="cuadro"></span> Libre <span class="cuadro cuadro--res"></span> Reservado (demo)</p>
+  </div>
+  <div class="rejilla" id="rejilla" role="group" aria-label="Números de la edición 001"></div>
+</section>
+
+<!-- 6. CÓMO SE HACE (sin fotos de ambiente) -->
 <section class="como" id="como" aria-labelledby="como-titulo">
-  <div class="como__pin">
-    <header class="como__cabecera">
-      <p class="etiqueta etiqueta--claro">Cómo se hace</p>
-      <h2 class="display display--md" id="como-titulo">De la fábrica <em>a tus manos</em></h2>
-      <p class="como__ayuda" aria-hidden="true">Sigue bajando <span>→</span></p>
-    </header>
-    <div class="como__track" id="comoTrack">
-      <article class="paso">
-        <div class="paso__img"><img src="https://images.pexels.com/photos/596815/pexels-photo-596815.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Textura de fibra de carbono negra en primer plano" loading="lazy" decoding="async" width="1000" height="662"></div>
-        <p class="paso__num">01</p>
-        <h3>La fábrica</h3>
-        <p>Fabricamos en España. Las caras son de fibra de carbono y el núcleo de goma EVA. Con la fábrica estamos cerrando los últimos detalles, como el peso final.</p>
-      </article>
-      <article class="paso">
-        <div class="paso__img"><img src="https://images.pexels.com/photos/3853199/pexels-photo-3853199.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Artesano concentrado trabajando con las manos en su taller (imagen de ambiente)" loading="lazy" decoding="async" width="1000" height="667"></div>
-        <p class="paso__num">02</p>
-        <h3>El prototipo</h3>
-        <p>Antes de la primera edición llega el prototipo. Lo probamos en pista: tacto, equilibrio y un peso objetivo de 360 a 370 gramos.</p>
-      </article>
-      <article class="paso">
-        <div class="paso__img"><img src="https://images.pexels.com/photos/30983996/pexels-photo-30983996.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Máquina de grabado láser trabajando en primer plano (imagen de ambiente)" loading="lazy" decoding="async" width="1000" height="1500"></div>
-        <p class="paso__num">03</p>
-        <h3>El número grabado</h3>
-        <p>Cada pala lleva su número, de la 001 a la 100. Es suyo y es tuyo: la edición no se reedita.</p>
-      </article>
-      <article class="paso">
-        <div class="paso__img"><img src="https://images.pexels.com/photos/31012869/pexels-photo-31012869.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1000" alt="Pala de pádel y pelota sobre una pista azul (imagen de ambiente)" loading="lazy" decoding="async" width="1000" height="1500"></div>
-        <p class="paso__num">04</p>
-        <h3>La revisión</h3>
-        <p>Revisamos cada pala una a una antes de cerrarla. Si algo no está como debe, no sale.</p>
-      </article>
-      <article class="paso paso--caja">
-        <div class="paso__img caja-verde" role="img" aria-label="Ilustración de la caja rígida verde con el número 007 de 100 en dorado">
-          <div class="caja-verde__tapa">
-            <img src="img/hoja-marfil.png" alt="" width="60" height="66">
-            <span class="caja-verde__marca">VELA CLUB</span>
-            <span class="caja-verde__num">N.º 007 <small>/ 100</small></span>
-          </div>
-        </div>
-        <p class="paso__num">05</p>
-        <h3>La caja</h3>
-        <p>Caja rígida verde con tu número, grip de recambio, muñequera y una nota escrita a mano. Así llega a casa.</p>
-      </article>
-    </div>
-    <div class="como__barra" aria-hidden="true"><span id="comoBarra"></span></div>
-  </div>
+  <p class="etiqueta">Cómo se hace</p>
+  <h2 id="como-titulo">Cinco pasos, <em>ninguno con prisa.</em></h2>
+  <ol class="pasos">
+    <li><b>1</b><strong>Fábrica española</strong><span>Una tirada corta de 100 palas.</span></li>
+    <li><b>2</b><strong>Prototipo</strong><span>Lo prueba nuestro entrenador en pista.</span></li>
+    <li><b>3</b><strong>Número grabado</strong><span>Del 001 al 100, en el marco.</span></li>
+    <li><b>4</b><strong>Revisión</strong><span>Una a una, antes de salir.</span></li>
+    <li><b>5</b><strong>Tu caja</strong><span>Verde, con tu número y una nota.</span></li>
+  </ol>
 </section>
 
-<!-- ============ EDICIÓN 001 ============ -->
-<section class="edicion" id="edicion">
-  <div class="edicion__intro">
-    <p class="etiqueta" data-reveal>Preventa · Edición 001</p>
-    <h2 class="display display--md" data-reveal>Elige <em>tu número.</em></h2>
-    <p class="entradilla" data-reveal>Cien palas, cien números. En la preventa reservas el tuyo con una señal de 50&nbsp;€. Cuando se acaben, la edición se cierra para siempre.</p>
-    <ul class="leyenda" data-reveal>
-      <li><i class="punto punto--libre"></i> Libre</li>
-      <li><i class="punto punto--reservado"></i> Reservado (demo)</li>
-    </ul>
-    <p class="contador" data-reveal><strong id="libres">85</strong> de 100 libres <span>· cifras de demostración</span></p>
-    <p class="nota-sim" data-reveal>Las reservas que ves son de demostración: no hay pedidos reales. Al pulsar un número verás cómo sería la reserva.</p>
-  </div>
-  <div class="rejilla" id="rejilla" role="group" aria-label="Números de la edición 001, del 001 al 100" data-reveal></div>
-</section>
-
-<!-- ============ ROPA ============ -->
-<section class="ropa" id="ropa">
-  <header class="ropa__cabecera">
-    <p class="etiqueta" data-reveal>Colección de primavera</p>
-    <h2 class="display display--md" data-reveal>Lino, <em>sal</em> y pista.</h2>
-    <p class="entradilla" data-reveal>150 prendas para hombre y mujer, en tallas de la S a la XL. Para el partido, para la terraza y para el camino de vuelta.</p>
-  </header>
-
-  <div class="ropa__grid">
-    <article class="prenda prenda--alta" data-reveal>
-      <div class="prenda__img"><img src="https://images.pexels.com/photos/17492498/pexels-photo-17492498.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Hombre con camisa blanca de lino y gafas de sol (imagen de ambiente)" loading="lazy" decoding="async" width="900" height="1165"></div>
-      <div class="prenda__txt">
-        <h3>Polo de lino</h3>
-        <p>De lino, para antes y después del partido.</p>
-        <p class="prenda__precio">89&nbsp;€</p>
-        <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Polo de lino" data-precio="89">Añadir a la cesta</button>
-      </div>
-    </article>
-    <article class="prenda" data-reveal>
-      <div class="prenda__img"><img src="https://images.pexels.com/photos/22441297/pexels-photo-22441297.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Camisa clara colgada de una percha de madera en una rama (imagen de ambiente)" loading="lazy" decoding="async" width="900" height="1349"></div>
-      <div class="prenda__txt">
-        <h3>Camiseta técnica</h3>
-        <p>Para jugar, con el corte limpio de la casa.</p>
-        <p class="prenda__precio">75&nbsp;€</p>
-        <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Camiseta técnica" data-precio="75">Añadir a la cesta</button>
-      </div>
-    </article>
-    <article class="prenda prenda--baja" data-reveal>
-      <div class="prenda__img"><img src="https://images.pexels.com/photos/17281873/pexels-photo-17281873.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Camisas blancas colgadas en perchas de madera (imagen de ambiente)" loading="lazy" decoding="async" width="900" height="1350"></div>
-      <div class="prenda__txt">
-        <h3>Pantalón</h3>
-        <p>Cómodo en pista y presentable en la mesa.</p>
-        <p class="prenda__precio">99&nbsp;€</p>
-        <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Pantalón" data-precio="99">Añadir a la cesta</button>
-      </div>
-    </article>
-  </div>
-  <ul class="ropa__condiciones" data-reveal>
-    <li><strong>Envío gratis</strong> desde 100&nbsp;€; si no, 5,95&nbsp;€</li>
-    <li><strong>Cambio de talla</strong> gratis</li>
-    <li><strong>Devolución</strong> en 14 días, sin explicaciones</li>
-    <li><strong>Tallas</strong> S, M, L y XL · hombre y mujer</li>
-  </ul>
-  <p class="nota-sim nota-sim--centro" data-reveal>Imágenes de ambiente: las prendas reales se fotografiarán con la colección.</p>
-</section>
-
-<!-- ============ INTERLUDIO ============ -->
-<section class="interludio" aria-label="Interludio">
-  <img src="https://images.pexels.com/photos/6585286/pexels-photo-6585286.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920"
-       srcset="https://images.pexels.com/photos/6585286/pexels-photo-6585286.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900 900w, https://images.pexels.com/photos/6585286/pexels-photo-6585286.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920 1920w"
-       sizes="100vw" alt="Terraza blanca con macetas y plantas asomada al mar" loading="lazy" decoding="async" width="1920" height="1280">
-  <blockquote data-reveal>
-    <p>«El partido acaba.<br><em>El club, no.</em>»</p>
-  </blockquote>
-</section>
-
-<!-- ============ EL CLUB ============ -->
+<!-- 7. EL CLUB -->
 <section class="club" id="club">
-  <div class="club__texto">
-    <p class="etiqueta" data-reveal>Club VELA</p>
-    <h2 class="display display--md" data-reveal>Una pala que <em>te sienta a la mesa.</em></h2>
-    <p class="entradilla" data-reveal>Al comprar una pala entras gratis en el Club VELA. No es una tarjeta de puntos: es gente con la que jugar, aprender y quedarse a cenar.</p>
-    <ul class="ventajas" data-reveal>
-      <li><span>I</span><div><strong>Un evento al mes</strong> Una clase con entrenador, un partido de presentación o una charla.</div></li>
-      <li><span>II</span><div><strong>Un torneo al año</strong> El torneo del club, para socios.</div></li>
-      <li><span>III</span><div><strong>Antes que nadie</strong> Cada colección se presenta primero a los socios.</div></li>
-    </ul>
-  </div>
-
   <div class="club__fotos">
-    <figure class="club__foto club__foto--a" data-reveal>
-      <img src="https://images.pexels.com/photos/16551433/pexels-photo-16551433.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Mesa y sillas de forja en una terraza con vistas a un pueblo blanco junto al mar" loading="lazy" decoding="async" width="900" height="1350">
-    </figure>
-    <figure class="club__foto club__foto--b" data-reveal>
-      <img src="https://images.pexels.com/photos/39558863/pexels-photo-39558863.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=800" alt="Dos jugadores de pádel chocan las palas sobre la red al terminar el partido" loading="lazy" decoding="async" width="800" height="575">
-    </figure>
-    <figure class="club__foto club__foto--c" data-reveal>
-      <img src="https://images.pexels.com/photos/37964139/pexels-photo-37964139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Mesa con varias tapas: huevos con jamón, croquetas y aceitunas" loading="lazy" decoding="async" width="700" height="933">
-    </figure>
+    <figure><img src="https://images.pexels.com/photos/39558863/pexels-photo-39558863.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=900" alt="Dos jugadores de pádel chocan las palas sobre la red al terminar el partido" loading="lazy" width="900" height="1200"><figcaption>Después del partido</figcaption></figure>
+    <figure><img src="https://images.pexels.com/photos/37964139/pexels-photo-37964139.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Mesa con tapas: huevos con jamón, croquetas y aceitunas" loading="lazy" width="700" height="700"><figcaption>La sobremesa</figcaption></figure>
   </div>
-
-  <div class="calendario" id="calendario">
-    <header class="calendario__cabecera" data-reveal>
-      <p class="etiqueta">Calendario 2027</p>
-      <h3 class="display display--sm">Próximas citas</h3>
-    </header>
-    <ol class="eventos">
-      <li class="evento" data-reveal>
-        <time datetime="2027-03-01"><span class="evento__dia">01</span><span class="evento__mes">mar 2027</span></time>
-        <div><h4>Apertura de la tienda</h4><p>Abre la tienda online. La preventa empezó en febrero.</p></div>
-        <span class="estado estado--fijo">Fecha fijada</span>
-      </li>
-      <li class="evento evento--destacado" data-reveal>
-        <time datetime="2027-03-13"><span class="evento__dia">13</span><span class="evento__mes">mar 2027 · sábado</span></time>
-        <div><h4>Presentación de VELA CLUB</h4><p>Presentamos la pala, la colección de primavera y el Club.</p></div>
-        <span class="estado estado--fijo">Fecha fijada</span>
-      </li>
-      <li class="evento" data-reveal>
-        <time datetime="2027-04"><span class="evento__dia">—</span><span class="evento__mes">abril 2027</span></time>
-        <div><h4>Clase con entrenador</h4><p>Para socios del Club.</p></div>
-        <span class="estado">Previsto</span>
-      </li>
-      <li class="evento" data-reveal>
-        <time datetime="2027-05"><span class="evento__dia">—</span><span class="evento__mes">mayo 2027</span></time>
-        <div><h4>Partido de presentación</h4><p>Para conocer a otros socios en pista.</p></div>
-        <span class="estado">Previsto</span>
-      </li>
-      <li class="evento" data-reveal>
-        <time datetime="2027-06"><span class="evento__dia">—</span><span class="evento__mes">junio 2027</span></time>
-        <div><h4>Charla</h4><p>Una conversación sobre pádel, a la sombra.</p></div>
-        <span class="estado">Previsto</span>
-      </li>
-      <li class="evento" data-reveal>
-        <time datetime="2027"><span class="evento__dia">—</span><span class="evento__mes">2027 · fecha por fijar</span></time>
-        <div><h4>Torneo anual del Club</h4><p>Uno al año, para socios.</p></div>
-        <span class="estado">Previsto</span>
-      </li>
-    </ol>
-    <p class="nota-sim" data-reveal>Fechas y contenidos previstos; los iremos confirmando a los socios.</p>
-  </div>
-</section>
-
-<!-- ============ PRUÉBALA ============ -->
-<section class="prueba" id="prueba">
-  <img class="prueba__fondo" src="https://images.pexels.com/photos/40775997/pexels-photo-40775997.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1920" alt="" loading="lazy" decoding="async" width="1920" height="1281">
-  <div class="prueba__contenido">
-    <p class="etiqueta etiqueta--claro" data-reveal>Pruébala en tu club</p>
-    <h2 class="display display--md" data-reveal>Primero juégala. <em>Luego decide.</em></h2>
-    <p data-reveal>Tenemos palas de prueba en tres clubes de Madrid. Juega un partido con ella y, si te convence, elige tu número.</p>
-    <button class="boton boton--oro" type="button" data-sim="prueba" data-reveal>Pedir una pala de prueba</button>
-  </div>
-</section>
-
-<!-- ============ ÁREA DE CLIENTE (DEMO) ============ -->
-<section class="area" id="area" aria-labelledby="area-titulo">
-  <div class="area__intro">
-    <p class="etiqueta" data-reveal>Área de cliente <span class="demo">Demo</span></p>
-    <h2 class="display display--md" id="area-titulo" data-reveal>Así se ve <em>por dentro.</em></h2>
-    <p class="entradilla" data-reveal>Una muestra del área privada de un socio. El usuario «José» y sus datos son inventados para la demostración: no hay registro ni inicio de sesión.</p>
-  </div>
-
-  <div class="panel" data-reveal>
-    <div class="panel__marca-demo" aria-hidden="true">DEMO</div>
-    <header class="panel__cabecera">
-      <div class="panel__avatar" aria-hidden="true">J</div>
-      <div>
-        <p class="panel__hola">Hola, José</p>
-        <p class="panel__socio">Socio del Club VELA desde marzo de 2027</p>
-      </div>
-      <span class="demo demo--claro">Usuario de demostración</span>
-    </header>
-    <div class="panel__grid">
-      <div class="tarjeta">
-        <p class="tarjeta__etq">Pedido</p>
-        <p class="tarjeta__dato">n.º 1027</p>
-        <p class="tarjeta__nota">Pala VELA Control · 350&nbsp;€</p>
-      </div>
-      <div class="tarjeta tarjeta--verde">
-        <p class="tarjeta__etq">Tu pala</p>
-        <p class="tarjeta__dato">n.º 007<small>/100</small></p>
-        <p class="tarjeta__nota">Edición 001</p>
-      </div>
-      <div class="tarjeta">
-        <p class="tarjeta__etq">Garantía</p>
-        <p class="tarjeta__dato">hasta 15/03/2030</p>
-        <p class="tarjeta__nota">3 años de garantía legal</p>
-      </div>
-      <div class="tarjeta tarjeta--ancha">
-        <p class="tarjeta__etq">Próximo evento</p>
-        <p class="tarjeta__dato">Clase con entrenador</p>
-        <p class="tarjeta__nota">Abril de 2027 · previsto</p>
-      </div>
-    </div>
-    <div class="panel__acciones">
-      <button class="boton boton--mini" type="button" data-sim="factura">Ver factura</button>
-      <button class="boton boton--mini boton--linea" type="button" data-sim="evento">Apuntarme al evento</button>
-      <button class="boton boton--mini boton--linea" type="button" data-sim="devolucion">Devolver o cambiar</button>
+  <div class="club__texto">
+    <p class="etiqueta">El Club VELA</p>
+    <h2>El partido no acaba<br><em>en la pista.</em></h2>
+    <p>Quien compra una pala entra en el Club, sin cuotas. Para jugar con gente como tú y alargar la tarde.</p>
+    <ul class="ventajas ventajas--corta">
+      <li>Un evento al mes: clase, partido o charla.</li>
+      <li>Un torneo al año, solo para socios.</li>
+      <li>Cada colección, antes que nadie.</li>
+    </ul>
+    <ul class="agenda">
+      <li><time>13 mar 2027</time><span>Presentación de VELA CLUB</span><em>Fecha fijada</em></li>
+      <li><time>Abr 2027</time><span>Clase con entrenador</span><em>Previsto</em></li>
+      <li><time>May 2027</time><span>Partido de presentación</span><em>Previsto</em></li>
+    </ul>
+    <div class="socio" id="area" aria-label="Área de cliente (demostración)">
+      <p class="socio__demo">Área de cliente · demo</p>
+      <p class="socio__hola">Hola, José</p>
+      <dl>
+        <div><dt>Tu pala</dt><dd>n.º 007/100</dd></div>
+        <div><dt>Garantía</dt><dd>hasta 15/03/2030</dd></div>
+        <div><dt>Próximo</dt><dd>Clase · abr 2027</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
-<!-- ============ FAQ ============ -->
-<section class="faq" id="faq">
-  <header>
-    <p class="etiqueta" data-reveal>Preguntas frecuentes</p>
-    <h2 class="display display--md" data-reveal>Lo que <em>nos preguntáis.</em></h2>
-  </header>
-  <div class="faq__lista" data-reveal>
-    <details>
-      <summary>¿Esta tienda es real?</summary>
-      <p>No. VELA CLUB es un proyecto académico de Simulación Empresarial (2.º de Administración y Finanzas, IES San Isidro, grupo 11). La web muestra cómo funcionaría la tienda, pero no se vende ni se cobra nada y no se piden datos personales ni de pago.</p>
-    </details>
-    <details>
-      <summary>¿Qué es exactamente una edición numerada?</summary>
-      <p>Cada edición tiene 100 palas, de la 001 a la 100. Cada una lleva su número y la edición no se reedita: cuando se acaba, se acaba.</p>
-    </details>
-    <details>
-      <summary>¿Puedo elegir mi número?</summary>
-      <p>Sí. En la preventa reservas el número que quieras con una señal de 50&nbsp;€, siempre que siga libre.</p>
-    </details>
-    <details>
-      <summary>¿Cuánto cuesta y qué incluye?</summary>
-      <p>350&nbsp;€ con IVA y envío incluidos. Llega en una caja rígida verde con tu número, con grip de recambio, muñequera y una nota escrita a mano. Además, entras gratis en el Club VELA.</p>
-    </details>
-    <details>
-      <summary>¿Haréis descuentos?</summary>
-      <p>No. El precio es el mismo para todos y durante toda la edición. Preferimos ser claros desde el principio.</p>
-    </details>
-    <details>
-      <summary>¿Cuánto pesa la pala?</summary>
-      <p>El peso objetivo es de 360 a 370 gramos. Lo confirmaremos con la fábrica cuando tengamos el prototipo.</p>
-    </details>
-    <details>
-      <summary>¿Puedo probarla antes de decidir?</summary>
-      <p>Sí. Tenemos palas de prueba en tres clubes de Madrid para que juegues con ella antes de elegir tu número.</p>
-    </details>
-    <details>
-      <summary>¿Y si no me convence?</summary>
-      <p>Tienes 14 días naturales desde que la recibes para devolverla, sin dar explicaciones. En la ropa, el cambio de talla es gratis.</p>
-    </details>
-    <details>
-      <summary>¿Cuánto cuesta el envío de la ropa?</summary>
-      <p>Es gratis a partir de 100&nbsp;€. Por debajo, cuesta 5,95&nbsp;€. La pala siempre lleva el envío incluido.</p>
-    </details>
-    <details>
-      <summary>¿Qué garantía tiene?</summary>
-      <p>La garantía legal de 3 años.</p>
-    </details>
+<!-- 8. ROPA -->
+<section class="ropa" id="ropa" aria-labelledby="ropa-titulo">
+  <div class="ropa__cabecera">
+    <p class="etiqueta">Colección de primavera</p>
+    <h2 id="ropa-titulo">Para la pista <em>y para la mesa.</em></h2>
+    <p>150 prendas, tallas S a XL, hombre y mujer. Envío gratis desde 100&nbsp;€.</p>
+  </div>
+  <div class="ropa__grid">
+    <article class="prenda">
+      <img src="https://images.pexels.com/photos/17492498/pexels-photo-17492498.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Hombre con camisa blanca de lino" loading="lazy" width="700" height="875">
+      <h3>Polo de lino</h3><p>Fresco y transpirable</p><p class="prenda__precio">89&nbsp;€</p>
+      <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Polo de lino" data-precio="89">Añadir</button>
+    </article>
+    <article class="prenda">
+      <img src="https://images.pexels.com/photos/22441297/pexels-photo-22441297.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Camiseta clara colgada de una percha de madera" loading="lazy" width="700" height="875">
+      <h3>Camiseta técnica</h3><p>Secado rápido</p><p class="prenda__precio">75&nbsp;€</p>
+      <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Camiseta técnica" data-precio="75">Añadir</button>
+    </article>
+    <article class="prenda">
+      <img src="https://images.pexels.com/photos/17281873/pexels-photo-17281873.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Prendas blancas colgadas en perchas de madera" loading="lazy" width="700" height="875">
+      <h3>Pantalón</h3><p>Lino o técnico</p><p class="prenda__precio">99&nbsp;€</p>
+      <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Pantalón" data-precio="99">Añadir</button>
+    </article>
+  </div>
+  <p class="nota-img">Fotos de ambiente: la colección propia se fotografiará cuando la tengamos.</p>
+</section>
+
+<!-- 9. SIN RIESGO -->
+<section class="riesgo" aria-labelledby="riesgo-titulo">
+  <h2 id="riesgo-titulo">Decide <em>sin riesgo.</em></h2>
+  <div class="riesgo__grid">
+    <div><strong>Pruébala antes</strong><p>Pídenos una pala de prueba y juega un partido con ella en tu club.</p><button class="enlace" type="button" data-sim="prueba">Cómo pedirla</button></div>
+    <div><strong>14 días</strong><p>Si no te convence, la devuelves sin dar explicaciones.</p></div>
+    <div><strong>3 años</strong><p>De garantía legal. Con tu número de serie no necesitas guardar el ticket.</p></div>
   </div>
 </section>
 
-<!-- ============ CONTACTO ============ -->
-<section class="contacto" id="contacto">
-  <figure class="contacto__foto" data-reveal>
-    <img src="https://images.pexels.com/photos/34491899/pexels-photo-34491899.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Vista de Nerja, en Andalucía, con casas blancas y el mar Mediterráneo" loading="lazy" decoding="async" width="1200" height="800">
-  </figure>
-  <div class="contacto__texto">
-    <p class="etiqueta" data-reveal>Contacto</p>
-    <h2 class="display display--md" data-reveal>Hablemos <em>con calma.</em></h2>
-    <dl class="datos" data-reveal>
-      <div><dt>WhatsApp y teléfono</dt><dd>[pendiente]<br><small>De lunes a viernes, de 10:00 a 14:00</small></dd></div>
-      <div><dt>Correo</dt><dd><a href="mailto:hola@velapadelclub.es">hola@velapadelclub.es</a><br><small>Respondemos en menos de 24 horas laborables</small></dd></div>
-      <div><dt>Dónde estamos</dt><dd>C/ de Alcalá, 586<br>28022 Madrid<br><small>Vivero municipal de empresas de San Blas</small></dd></div>
-      <div><dt>Devoluciones</dt><dd>14 días, sin explicaciones<br><small>Cambio de talla gratis</small></dd></div>
-    </dl>
-    <p class="nota-sim" data-reveal>No hay formulario: esta web no recoge datos personales.</p>
-  </div>
+<!-- 10. PREGUNTAS -->
+<section class="faq" id="preguntas" aria-labelledby="faq-titulo">
+  <h2 id="faq-titulo">Preguntas <em>frecuentes</em></h2>
+  <details><summary>¿Por qué cuesta 350 €?</summary><p>Porque se fabrica en España en tiradas de cien, se revisa una a una y viene con caja, grip, muñequera, envío y la entrada al Club. Preferimos un precio justo todo el año a rebajas que engañan.</p></details>
+  <details><summary>¿Es para mí si estoy empezando?</summary><p>Es una pala de control: perdona más los golpes descentrados. Es ideal desde un nivel intermedio. Si dudas, pruébala antes en tu club.</p></details>
+  <details><summary>¿Qué pasa cuando se acaban los cien números?</summary><p>La edición se cierra y no se vuelve a fabricar. La siguiente edición llevará otra numeración.</p></details>
+  <details><summary>¿Cuándo me llega?</summary><p>Entre 24 y 48 horas en la península, aproximadamente. A Baleares, de 48 a 72 horas. En 2027 no enviamos a Canarias, Ceuta ni Melilla.</p></details>
+  <details><summary>¿Cómo os contacto?</summary><p>Por WhatsApp o teléfono, de lunes a viernes de 10:00 a 14:00, o en hola@velapadelclub.es. Contestamos en menos de 24 horas laborables.</p></details>
 </section>
 
-<!-- ============ CRÉDITOS ============ -->
-<section class="creditos" id="creditos" aria-labelledby="creditos-titulo">
-  <h2 class="etiqueta" id="creditos-titulo">Créditos de imágenes y vídeo</h2>
-  <div class="creditos__cols">
-    <div>
-      <h3>Vídeo de portada (Pexels, licencia gratuita)</h3>
-      <ul>
-        <li>01 · El mar — «Aerial view of the sea and boats», de <a href="https://www.pexels.com/@antonio-porras-llopis-1784032585" rel="noopener" target="_blank">Antonio Porras Llopis</a> · <a href="https://www.pexels.com/video/aerial-view-of-the-sea-and-boats-28620123/" rel="noopener" target="_blank">ver en Pexels</a></li>
-        <li>02 · El vino — «A glass of red liquid is being poured into a cup», de <a href="https://www.pexels.com/@kmeel" rel="noopener" target="_blank">Kmeel.com Videos</a> · <a href="https://www.pexels.com/video/a-glass-of-red-liquid-is-being-poured-into-a-cup-19826636/" rel="noopener" target="_blank">ver en Pexels</a></li>
-        <li>03 · Las tapas — «Professional Jamón Ibérico Carving Technique», de <a href="https://www.pexels.com/@thelionics" rel="noopener" target="_blank">Frederick Adegoke Snr.</a> · <a href="https://www.pexels.com/video/professional-jamon-iberico-carving-technique-37326564/" rel="noopener" target="_blank">ver en Pexels</a></li>
-        <li>04 · El pádel — «Aerial View of Exciting Padel Match», de <a href="https://www.pexels.com/@usaone" rel="noopener" target="_blank">UsaOne Ell</a> · <a href="https://www.pexels.com/video/aerial-view-of-exciting-padel-match-33444758/" rel="noopener" target="_blank">ver en Pexels</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Fotografías (Pexels, licencia gratuita)</h3>
-      <ul>
-        <li>Velero en la bahía de Cádiz — <a href="https://www.pexels.com/photo/sailboat-at-sunset-in-cadiz-bay-spain-33517583/" rel="noopener" target="_blank">Explorando la provincia de Cádiz</a></li>
-        <li>Fibra de carbono — <a href="https://www.pexels.com/photo/black-carbon-fiber-596815/" rel="noopener" target="_blank">Creapattern</a></li>
-        <li>Artesano en su taller — <a href="https://www.pexels.com/photo/focused-craftsman-working-on-guitar-in-workshop-3853199/" rel="noopener" target="_blank">Andrea Piacquadio</a></li>
-        <li>Grabado láser — <a href="https://www.pexels.com/photo/close-up-of-laser-engraving-machine-in-action-30983996/" rel="noopener" target="_blank">Opt Lasers from Poland</a></li>
-        <li>Pala sobre pista azul — <a href="https://www.pexels.com/photo/padel-racket-and-ball-on-blue-court-surface-31012869/" rel="noopener" target="_blank">Marcia Salido</a></li>
-        <li>Camisa de lino — <a href="https://www.pexels.com/photo/man-posing-in-white-shirt-and-sunglasses-17492498/" rel="noopener" target="_blank">Daniel Olivier</a></li>
-        <li>Camisa en una rama — <a href="https://www.pexels.com/photo/shirt-on-hanger-on-branch-22441297/" rel="noopener" target="_blank">dayong tien</a></li>
-        <li>Camisas en perchas — <a href="https://www.pexels.com/photo/white-shirts-on-the-hangers-17281873/" rel="noopener" target="_blank">Pew Nguyen</a></li>
-        <li>Terraza sobre el mar — <a href="https://www.pexels.com/photo/potted-plants-on-a-terrace-over-a-sea-6585286/" rel="noopener" target="_blank">ROMAN ODINTSOV</a></li>
-        <li>Patio con vistas al mar — <a href="https://www.pexels.com/photo/restaurant-patio-overlooking-sea-16551433/" rel="noopener" target="_blank">Nati</a></li>
-        <li>Saludo sobre la red — <a href="https://www.pexels.com/photo/close-up-of-padel-players-greeting-over-net-39558863/" rel="noopener" target="_blank">l (Pexels)</a></li>
-        <li>Tapas — <a href="https://www.pexels.com/photo/delicious-tapas-assortment-at-a-cozy-restaurant-37964139/" rel="noopener" target="_blank">Vincent Rivaud</a></li>
-        <li>Pista azul de pádel — <a href="https://www.pexels.com/photo/vibrant-blue-padel-court-with-tennis-balls-40775997/" rel="noopener" target="_blank">Filipp Romanovski</a></li>
-        <li>Nerja, Andalucía — <a href="https://www.pexels.com/photo/scenic-view-of-nerja-andalucia-with-mediterranean-sea-34491899/" rel="noopener" target="_blank">Oliver Schröder</a></li>
-      </ul>
-    </div>
-    <div>
-      <h3>Imágenes propias</h3>
-      <ul>
-        <li>Pala junto al mar (img/pala-mar.jpg): imagen generada con IA; la pala real se fotografiará con el prototipo.</li>
-        <li>Logotipo y hoja de VELA CLUB: identidad del proyecto.</li>
-        <li>Ilustración de la caja verde: hecha con código para esta web.</li>
-      </ul>
-      <p class="creditos__nota">Los vídeos y las fotos se cargan directamente desde Pexels, con su <a href="https://www.pexels.com/license/" rel="noopener" target="_blank">licencia</a>. Las imágenes de ambiente no muestran productos de VELA CLUB.</p>
-    </div>
-  </div>
+<!-- 11. CIERRE -->
+<section class="cierre">
+  <img src="img/hoja-marfil.png" alt="" width="48" height="54">
+  <h2>Cien palas.<br><em>Una es la tuya.</em></h2>
+  <a class="boton boton--oro" href="#numero">Elegir mi número</a>
 </section>
 
 </main>
 
-<!-- ============ PIE ============ -->
-<footer class="pie">
-  <div class="pie__arriba">
-    <div class="pie__marca">
-      <img src="img/logo-marfil.png" alt="VELA CLUB · Pádel · Mediterráneo" width="210" height="181" loading="lazy">
-      <p class="pie__lema">Hecha en España. Numerada. Tuya.</p>
-    </div>
-    <nav class="pie__col" aria-label="Tienda">
-      <h2>Tienda</h2>
-      <a href="#pala">Pala VELA Control</a>
-      <a href="#edicion">Edición 001</a>
-      <a href="#ropa">Ropa</a>
-      <a href="#prueba">Pruébala en tu club</a>
-    </nav>
-    <nav class="pie__col" aria-label="Club">
-      <h2>Club</h2>
-      <a href="#club">Club VELA</a>
-      <a href="#calendario">Calendario</a>
-      <a href="#area">Área de cliente (demo)</a>
-      <a href="#faq">Preguntas frecuentes</a>
-    </nav>
-    <div class="pie__col">
-      <h2>Legal</h2>
-      <button type="button" data-legal="aviso">Aviso legal</button>
-      <button type="button" data-legal="privacidad">Privacidad</button>
-      <button type="button" data-legal="cookies">Cookies</button>
-      <button type="button" data-legal="condiciones">Condiciones de venta</button>
-      <button type="button" data-legal="desistimiento">Derecho de desistimiento</button>
-      <button type="button" data-legal="garantia">Garantía</button>
-    </div>
+<footer class="pie" id="contacto">
+  <div class="pie__marca"><img src="img/logo-marfil.png" alt="VELA CLUB" width="150" height="150"></div>
+  <div>
+    <p class="pie__tit">Contacto</p>
+    <p>hola@velapadelclub.es<br>WhatsApp y teléfono: [pendiente]<br>Lunes a viernes, 10:00–14:00<br>C/ de Alcalá, 586 · 28022 Madrid</p>
   </div>
-  <div class="pie__legal">
-    <p>VELA CLUB, S.L. dispone de hojas de reclamaciones oficiales de la Comunidad de Madrid. Puede pedirlas en <a href="mailto:hola@velapadelclub.es">hola@velapadelclub.es</a> o en C/ de Alcalá, 586.</p>
-    <p>Sistema Arbitral de Consumo: adhesión prevista.</p>
-    <p>VELA CLUB, S.L. · NIF pendiente · C/ de Alcalá, 586, 28022 Madrid (vivero municipal de empresas de San Blas) · <a href="#creditos">Créditos de imágenes y vídeo</a></p>
+  <div>
+    <p class="pie__tit">Legal</p>
+    <ul class="pie__legal">
+      <li><button type="button" data-legal="aviso">Aviso legal</button></li>
+      <li><button type="button" data-legal="privacidad">Privacidad</button></li>
+      <li><button type="button" data-legal="cookies">Cookies</button></li>
+      <li><button type="button" data-legal="condiciones">Condiciones de venta</button></li>
+      <li><button type="button" data-legal="desistimiento">Desistimiento (14 días)</button></li>
+      <li><button type="button" data-legal="garantia">Garantía (3 años)</button></li>
+    </ul>
   </div>
-  <div class="pie__academico">
-    <p>Proyecto académico de Simulación Empresarial · 2.º Administración y Finanzas · IES San Isidro · Grupo 11. Tienda simulada: no se vende ni se cobra nada.</p>
-  </div>
+  <p class="pie__reclamaciones">VELA CLUB, S.L. dispone de hojas de reclamaciones oficiales de la Comunidad de Madrid. Puedes pedirlas en hola@velapadelclub.es o en C/ de Alcalá, 586. Sistema Arbitral de Consumo: adhesión prevista.</p>
+  <details class="pie__creditos">
+    <summary>Créditos de imágenes y vídeo</summary>
+    <ul>
+      <li>Vídeo 01 · El mar — <a href="https://www.pexels.com/video/aerial-view-of-the-sea-and-boats-28620123/" rel="noopener" target="_blank">Antonio Porras Llopis (Pexels)</a></li>
+      <li>Vídeo 02 · El vino — <a href="https://www.pexels.com/video/a-glass-of-red-liquid-is-being-poured-into-a-cup-19826636/" rel="noopener" target="_blank">Kmeel.com Videos (Pexels)</a></li>
+      <li>Vídeo 03 · Las tapas — <a href="https://www.pexels.com/video/professional-jamon-iberico-carving-technique-37326564/" rel="noopener" target="_blank">Frederick Adegoke Snr. (Pexels)</a></li>
+      <li>Vídeo 04 · El pádel — <a href="https://www.pexels.com/video/aerial-view-of-exciting-padel-match-33444758/" rel="noopener" target="_blank">UsaOne Ell (Pexels)</a></li>
+      <li>Saludo sobre la red — <a href="https://www.pexels.com/photo/close-up-of-padel-players-greeting-over-net-39558863/" rel="noopener" target="_blank">l (Pexels)</a></li>
+      <li>Tapas — <a href="https://www.pexels.com/photo/delicious-tapas-assortment-at-a-cozy-restaurant-37964139/" rel="noopener" target="_blank">Vincent Rivaud (Pexels)</a></li>
+      <li>Camisa de lino — <a href="https://www.pexels.com/photo/man-posing-in-white-shirt-and-sunglasses-17492498/" rel="noopener" target="_blank">Daniel Olivier (Pexels)</a></li>
+      <li>Camiseta en una percha — <a href="https://www.pexels.com/photo/shirt-on-hanger-on-branch-22441297/" rel="noopener" target="_blank">dayong tien (Pexels)</a></li>
+      <li>Prendas en perchas — <a href="https://www.pexels.com/photo/white-shirts-on-the-hangers-17281873/" rel="noopener" target="_blank">Pew Nguyen (Pexels)</a></li>
+      <li>Pala VELA junto al mar — imagen generada con IA para el proyecto</li>
+    </ul>
+  </details>
+  <p class="pie__fin">Proyecto académico de Simulación Empresarial · 2.º de Administración y Finanzas · IES San Isidro · Tienda simulada</p>
 </footer>
 
-<!-- Modal único (simulación y textos legales) -->
+<!-- Barra fija (móvil) -->
+<div class="barra" id="barra" aria-hidden="true">
+  <div><strong>Pala VELA Control</strong><span>350 € · edición de 100</span></div>
+  <a class="boton boton--oro" href="#numero" tabindex="-1">Elegir número</a>
+</div>
+
 <dialog class="modal" id="modal" aria-labelledby="modalTitulo">
-  <div class="modal__caja">
-    <button class="modal__cerrar" type="button" id="modalCerrar" aria-label="Cerrar">×</button>
-    <div id="modalCuerpo"></div>
-  </div>
+  <button class="modal__cerrar" id="modalCerrar" type="button" aria-label="Cerrar">×</button>
+  <div id="modalCuerpo"></div>
 </dialog>
 
-<div class="grano" aria-hidden="true"></div>
-
-<script src="main.js" defer></script>
+<script src="main.js"></script>
 </body>
 </html>
