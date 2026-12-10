@@ -102,6 +102,27 @@ figcaption{font-size:.78rem;color:var(--gris);margin-top:.6rem}
 .ficha dl{display:grid;grid-template-columns:auto 1fr;gap:.35rem 1.5rem;font-size:.92rem;margin:.6rem 0 0}
 .ficha dt{color:var(--gris)}.ficha dd{margin:0}
 
+/* historia */
+.historia{background:var(--marfil)}
+.historia__cabecera{text-align:center}
+.historia__cabecera .etiqueta{justify-content:center}
+.historia__capitulos{list-style:none;padding:0;margin:3rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem}
+.historia__capitulos li{border-top:1.5px solid var(--oro);padding-top:1.4rem}
+.historia__capitulos span{font:italic 500 2.4rem/1 var(--serif);color:var(--oro)}
+.historia__capitulos h3{font-size:1.65rem;color:var(--verde);margin:.6rem 0 .7rem}
+.historia__capitulos p{color:#3b4233;margin:0}
+.historia__frase{text-align:center;font:500 clamp(1.5rem,2.6vw,2.1rem)/1.25 var(--serif);color:var(--verde);margin:3.2rem auto 0;max-width:40rem}
+.historia__frase em{color:var(--oro)}
+.pala__lienzo{background:radial-gradient(120% 90% at 30% 20%,#fffdf6 0%,#efe9d6 60%,#e2dbc2 100%);border-radius:var(--r);aspect-ratio:4/5;display:grid;place-items:center;padding:2rem;box-shadow:0 30px 60px -30px rgba(40,64,25,.45)}
+.pala__lienzo img{height:100%;width:auto;max-height:560px}
+.club__lado{display:flex;flex-direction:column;gap:1rem}
+.club__lado .agenda{margin-top:0}
+.bote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem);align-items:center;background:#fff}
+.bote__lienzo{background:radial-gradient(120% 90% at 70% 20%,#fffdf6 0%,#efe9d6 60%,#e2dbc2 100%);border-radius:var(--r);aspect-ratio:4/5;display:grid;place-items:center;padding:2rem}
+.bote__lienzo img{height:100%;width:auto;max-height:540px}
+.bote__texto>p{font-size:1.05rem}
+.bote__precio{font-size:.9rem!important;color:var(--gris);border-left:3px solid var(--oro);padding-left:.8rem}
+
 /* 4. incluye */
 .incluye{background:var(--verde);color:var(--marfil);display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;align-items:center}
 .incluye h2{color:var(--marfil)}
@@ -228,7 +249,9 @@ figcaption{font-size:.78rem;color:var(--gris);margin-top:.6rem}
 @media (max-width:980px){
   .nav__menu{display:none}
   .pruebas ul{grid-template-columns:1fr 1fr}
-  .pala,.numero,.club,.incluye{grid-template-columns:1fr}
+  .pala,.numero,.club,.incluye,.bote{grid-template-columns:1fr}
+  .historia__capitulos{grid-template-columns:1fr;gap:1.6rem}
+  .pala__lienzo,.bote__lienzo{aspect-ratio:auto;height:440px}
   .pala__foto img{max-height:520px}
   .club__foto img{aspect-ratio:4/3;max-height:none}
   .rejilla{justify-self:stretch;max-width:none}

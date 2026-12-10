@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://videos.pexels.com" crossorigin>
   <link rel="preconnect" href="https://images.pexels.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -38,6 +38,7 @@
   <nav class="nav__menu" aria-label="Principal">
     <a href="#pala">La pala</a>
     <a href="#numero">Tu número</a>
+    <a href="#historia">Historia</a>
     <a href="#club">El Club</a>
     <a href="#preguntas">Preguntas</a>
   </nav>
@@ -81,11 +82,25 @@
   </ul>
 </section>
 
-<!-- 3. EL PRODUCTO -->
+<!-- 3. NUESTRA HISTORIA -->
+<section class="historia" id="historia" aria-labelledby="historia-titulo">
+  <div class="historia__cabecera">
+    <p class="etiqueta">Nuestra historia</p>
+    <h2 id="historia-titulo">Tres socios, una pista<br><em>y la misma pala de siempre.</em></h2>
+  </div>
+  <ol class="historia__capitulos">
+    <li><span>01</span><h3>Lo que veíamos</h3><p>Jugamos al pádel y en cada partido veíamos lo mismo: las mismas marcas, palas que solo hablan de potencia y descuentos todo el año.</p></li>
+    <li><span>02</span><h3>Lo que echábamos de menos</h3><p>Una pala que se pareciera a cómo se vive el pádel aquí: una tarde sin prisa, el partido, la sobremesa y el mar cerca. Algo que no lleve todo el mundo.</p></li>
+    <li><span>03</span><h3>Lo que hicimos</h3><p>VELA CLUB: una pala de control fabricada en España, numerada del 001 al 100, y un club para quien la compra. Se llama VELA porque suena a mar, a España y a verano.</p></li>
+  </ol>
+  <p class="historia__frase">No competimos en precio. <em>Competimos en estilo y en trato.</em></p>
+</section>
+
+<!-- 4. EL PRODUCTO -->
 <section class="pala" id="pala">
   <figure class="pala__foto">
-    <img src="img/pala-mar.jpg" alt="Pala VELA Control, verde y marfil, apoyada en el cristal de una pista frente al mar" width="1080" height="1440" loading="lazy">
-    <figcaption>Imagen orientativa generada con IA. La pala real se fotografiará con el prototipo.</figcaption>
+    <div class="pala__lienzo"><img src="img/pala.svg?v=1" alt="Ilustración de la pala VELA Control: cara verde y marfil, hoja de la marca y el número 007 de 100 grabado en el marco" width="420" height="780"></div>
+    <figcaption>Ilustración del diseño. La pala real se fotografiará con el primer prototipo.</figcaption>
   </figure>
   <div class="pala__texto">
     <p class="etiqueta">La pala</p>
@@ -159,10 +174,6 @@
 
 <!-- 7. EL CLUB -->
 <section class="club" id="club">
-  <figure class="club__foto">
-    <img src="https://images.unsplash.com/photo-1681657687044-9bde75edb38e?auto=format&amp;fit=crop&amp;w=1100&amp;q=80" alt="Un grupo de amigos comparte mesa y comida después de la tarde" loading="lazy" width="1100" height="1375">
-    <figcaption>Así queremos que acabe cada evento del Club: en la mesa.</figcaption>
-  </figure>
   <div class="club__texto">
     <p class="etiqueta">El Club VELA</p>
     <h2>El partido no acaba<br><em>en la pista.</em></h2>
@@ -170,8 +181,10 @@
     <ul class="ventajas ventajas--corta">
       <li>Un evento al mes: clase, partido o charla.</li>
       <li>Un torneo al año, solo para socios.</li>
-      <li>Cada colección, antes que nadie.</li>
+      <li>Cada edición nueva, antes que nadie.</li>
     </ul>
+  </div>
+  <div class="club__lado">
     <ul class="agenda">
       <li><time>13 mar 2027</time><span>Presentación de VELA CLUB</span><em>Fecha fijada</em></li>
       <li><time>Abr 2027</time><span>Clase con entrenador</span><em>Previsto</em></li>
@@ -189,31 +202,21 @@
   </div>
 </section>
 
-<!-- 8. ROPA -->
-<section class="ropa" id="ropa" aria-labelledby="ropa-titulo">
-  <div class="ropa__cabecera">
-    <p class="etiqueta">Colección de primavera</p>
-    <h2 id="ropa-titulo">Para la pista <em>y para la mesa.</em></h2>
-    <p>150 prendas, tallas S a XL, hombre y mujer. Envío gratis desde 100&nbsp;€.</p>
+<!-- 8. BOTES DE PELOTAS -->
+<section class="bote" id="pelotas" aria-labelledby="bote-titulo">
+  <div class="bote__lienzo"><img src="img/bote.svg?v=1" alt="Ilustración del bote de tres pelotas VELA CLUB, verde con tapa dorada y etiqueta marfil personalizada con un nombre y un número de socio" width="420" height="780" loading="lazy"></div>
+  <div class="bote__texto">
+    <p class="etiqueta">Próximamente</p>
+    <h2 id="bote-titulo">Tus pelotas,<br><em>con tu nombre.</em></h2>
+    <p>Un bote de tres pelotas con la marca VELA y, si quieres, tu nombre y tu número de socio en la etiqueta. Para que en la pista se sepa de quién son, y para regalar a tu pareja de juego.</p>
+    <ul class="ventajas ventajas--corta">
+      <li>Bote verde con tapa dorada, como la caja de la pala.</li>
+      <li>Etiqueta personalizada con tu nombre.</li>
+      <li>Ideal para los eventos y el torneo del Club.</li>
+    </ul>
+    <p class="bote__precio">Precio: lo publicaremos cuando cerremos el presupuesto con el fabricante.</p>
+    <button class="boton boton--verde" type="button" data-sim="bote">Quiero el mío</button>
   </div>
-  <div class="ropa__grid">
-    <article class="prenda">
-      <img src="https://images.pexels.com/photos/17492498/pexels-photo-17492498.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Hombre con camisa blanca de lino" loading="lazy" width="700" height="875">
-      <h3>Polo de lino</h3><p>Fresco y transpirable</p><p class="prenda__precio">89&nbsp;€</p>
-      <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Polo de lino" data-precio="89">Añadir</button>
-    </article>
-    <article class="prenda">
-      <img src="https://images.pexels.com/photos/22441297/pexels-photo-22441297.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Camiseta clara colgada de una percha de madera" loading="lazy" width="700" height="875">
-      <h3>Camiseta técnica</h3><p>Secado rápido</p><p class="prenda__precio">75&nbsp;€</p>
-      <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Camiseta técnica" data-precio="75">Añadir</button>
-    </article>
-    <article class="prenda">
-      <img src="https://images.pexels.com/photos/17281873/pexels-photo-17281873.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=700" alt="Prendas blancas colgadas en perchas de madera" loading="lazy" width="700" height="875">
-      <h3>Pantalón</h3><p>Lino o técnico</p><p class="prenda__precio">99&nbsp;€</p>
-      <button class="boton boton--mini" type="button" data-sim="ropa" data-prenda="Pantalón" data-precio="99">Añadir</button>
-    </article>
-  </div>
-  <p class="nota-img">Fotos de ambiente: la colección propia se fotografiará cuando la tengamos.</p>
 </section>
 
 <!-- 9. SIN RIESGO -->
@@ -270,11 +273,7 @@
       <li>Vídeo 02 · El vino — <a href="https://www.pexels.com/video/a-glass-of-red-liquid-is-being-poured-into-a-cup-19826636/" rel="noopener" target="_blank">Kmeel.com Videos (Pexels)</a></li>
       <li>Vídeo 03 · Las tapas — <a href="https://www.pexels.com/video/professional-jamon-iberico-carving-technique-37326564/" rel="noopener" target="_blank">Frederick Adegoke Snr. (Pexels)</a></li>
       <li>Vídeo 04 · El pádel — <a href="https://www.pexels.com/video/aerial-view-of-exciting-padel-match-33444758/" rel="noopener" target="_blank">UsaOne Ell (Pexels)</a></li>
-      <li>Amigos a la mesa — <a href="https://unsplash.com/es/fotos/un-grupo-de-personas-sentadas-alrededor-de-una-mesa-comiendo-alimentos-F2lsSOd2DS8" rel="noopener" target="_blank">Bohdan (Unsplash)</a></li>
-      <li>Camisa de lino — <a href="https://www.pexels.com/photo/man-posing-in-white-shirt-and-sunglasses-17492498/" rel="noopener" target="_blank">Daniel Olivier (Pexels)</a></li>
-      <li>Camiseta en una percha — <a href="https://www.pexels.com/photo/shirt-on-hanger-on-branch-22441297/" rel="noopener" target="_blank">dayong tien (Pexels)</a></li>
-      <li>Prendas en perchas — <a href="https://www.pexels.com/photo/white-shirts-on-the-hangers-17281873/" rel="noopener" target="_blank">Pew Nguyen (Pexels)</a></li>
-      <li>Pala VELA junto al mar — imagen generada con IA para el proyecto</li>
+      <li>Pala VELA y bote de pelotas — ilustraciones propias del proyecto</li>
     </ul>
   </details>
   <p class="pie__fin">Proyecto académico de Simulación Empresarial · 2.º de Administración y Finanzas · IES San Isidro · Tienda simulada</p>
@@ -291,6 +290,6 @@
   <div id="modalCuerpo"></div>
 </dialog>
 
-<script src="main.js?v=5"></script>
+<script src="main.js?v=9"></script>
 </body>
 </html>

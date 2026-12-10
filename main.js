@@ -85,7 +85,7 @@
 
   /* Aparición suave al hacer scroll */
   var reducido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  $$(".pala__texto, .incluye__lista li, .pasos li, .prenda, .riesgo__grid>div, .club__texto").forEach(function (el) { el.setAttribute("data-reveal", ""); });
+  $$(".historia__capitulos li, .pala__texto, .incluye__lista li, .pasos li, .bote__texto, .riesgo__grid>div, .club__texto").forEach(function (el) { el.setAttribute("data-reveal", ""); });
   var rev = $$("[data-reveal]");
   if ("IntersectionObserver" in window && !reducido) {
     var io = new IntersectionObserver(function (en) { en.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
@@ -186,6 +186,15 @@
           '</tbody></table>' +
           '<p style="margin-top:1rem">Con otra prenda superarías los 100 € y el envío sería gratis.</p>' + BOTON_OK;
 
+      case "bote":
+        return '<h2 id="modalTitulo">Bote <em>VELA</em></h2>' + AVISO_SIM +
+          '<p>El bote de tres pelotas con nuestra marca y tu nombre está en preparación. En la tienda real te avisaríamos por correo cuando salga, solo si nos das permiso.</p>' +
+          '<table class="resumen"><tbody>' +
+          '<tr><th scope="row">Contenido</th><td>3 pelotas de pádel</td></tr>' +
+          '<tr><th scope="row">Personalización</th><td>Tu nombre y tu número de socio en la etiqueta</td></tr>' +
+          '<tr><th scope="row">Precio</th><td>Pendiente del presupuesto del fabricante</td></tr>' +
+          '</tbody></table>' + BOTON_OK;
+
       case "prueba":
         return '<h2 id="modalTitulo">Pala de <em>prueba</em></h2>' + AVISO_SIM +
           '<p>En el proyecto real tenemos palas de prueba en tres clubes de Madrid. Pedirías una por WhatsApp, teléfono o correo y la probarías en un partido antes de decidir.</p>' +
@@ -211,7 +220,6 @@
       case "devolucion":
         return '<h2 id="modalTitulo">Devolver <em>o cambiar</em></h2>' + AVISO_SIM +
           '<ul><li>Devolución en 14 días naturales desde la entrega, sin explicaciones.</li>' +
-          '<li>Cambio de talla gratis en la ropa.</li>' +
           '<li>Se pediría en hola@velapadelclub.es; respondemos en menos de 24 horas laborables.</li></ul>' + BOTON_OK;
     }
     return AVISO_SIM + BOTON_OK;
@@ -232,7 +240,7 @@
   var LEGAL = {
     aviso: ['Aviso legal',
       '<p><strong>Titular:</strong> VELA CLUB, S.L. (NIF pendiente). Domicilio: C/ de Alcalá, 586, 28022 Madrid (vivero municipal de empresas de San Blas). Correo: hola@velapadelclub.es.</p>' +
-      '<p><strong>Actividad:</strong> venta en línea de palas de pádel y ropa, y organización del Club VELA.</p>' +
+      '<p><strong>Actividad:</strong> venta en línea de palas y accesorios de pádel, y organización del Club VELA.</p>' +
       '<p><strong>Naturaleza de esta web:</strong> es una simulación creada para la asignatura de Simulación Empresarial (2.º de Administración y Finanzas, IES San Isidro, grupo 11). No se ofrece ningún producto a la venta ni se realizan cobros.</p>' +
       '<p><strong>Propiedad intelectual:</strong> los textos, el logotipo y el diseño son del proyecto. Las fotos y vídeos de Pexels se usan con su licencia y se citan en «Créditos».</p>'],
     privacidad: ['Privacidad',
@@ -246,14 +254,13 @@
       '<li>Pala VELA Control: 350 €, envío incluido. Sin descuentos.</li>' +
       '<li>Ediciones numeradas de 100 unidades (001 a 100). La edición no se reedita.</li>' +
       '<li>Preventa: señal de 50 € a cuenta del precio para reservar tu número.</li>' +
-      '<li>Ropa: polo de lino 89 €, camiseta técnica 75 €, pantalón 99 €. Envío gratis desde 100 €; si no, 5,95 €. Cambio de talla gratis.</li>' +
       '<li>Desistimiento en 14 días naturales y garantía legal de 3 años.</li></ul>' +
       '<p>Recuerda: en esta simulación no se vende ni se cobra nada.</p>'],
     desistimiento: ['Derecho de desistimiento',
       '<p>Tienes <strong>14 días naturales</strong> desde que recibes el pedido para desistir de la compra, sin dar explicaciones.</p>' +
-      '<p>Basta con comunicarlo a hola@velapadelclub.es. Te devolveríamos el importe pagado en un plazo máximo de 14 días naturales desde tu aviso, como marca la ley. En la ropa, el cambio de talla es gratis.</p>'],
+      '<p>Basta con comunicarlo a hola@velapadelclub.es. Te devolveríamos el importe pagado en un plazo máximo de 14 días naturales desde tu aviso, como marca la ley.</p>'],
     garantia: ['Garantía',
-      '<p>Todos nuestros productos tienen la <strong>garantía legal de 3 años</strong> desde la entrega. Si la pala o una prenda presentan una falta de conformidad, la reparamos, la sustituimos o te devolvemos el dinero según corresponda.</p>' +
+      '<p>Todos nuestros productos tienen la <strong>garantía legal de 3 años</strong> desde la entrega. Si la pala o un accesorio presentan una falta de conformidad, la reparamos, la sustituimos o te devolvemos el dinero según corresponda.</p>' +
       '<p>Para usarla, escríbenos a hola@velapadelclub.es con tu número de pedido.</p>']
   };
 
