@@ -113,13 +113,13 @@ figcaption{font-size:.78rem;color:var(--gris);margin-top:.6rem}
 .historia__capitulos p{color:#3b4233;margin:0}
 .historia__frase{text-align:center;font:500 clamp(1.5rem,2.6vw,2.1rem)/1.25 var(--serif);color:var(--verde);margin:3.2rem auto 0;max-width:40rem}
 .historia__frase em{color:var(--oro)}
-.pala__lienzo{background:radial-gradient(120% 90% at 30% 20%,#fffdf6 0%,#efe9d6 60%,#e2dbc2 100%);border-radius:var(--r);aspect-ratio:4/5;display:grid;place-items:center;padding:2rem;box-shadow:0 30px 60px -30px rgba(40,64,25,.45)}
-.pala__lienzo img{height:100%;width:auto;max-height:560px}
+.pala__lienzo{background:radial-gradient(120% 90% at 30% 20%,#fffdf6 0%,#efe9d6 60%,#e2dbc2 100%);border-radius:var(--r);height:620px;display:flex;align-items:center;justify-content:center;padding:2.2rem;box-shadow:0 30px 60px -30px rgba(40,64,25,.45)}
+.pala__lienzo img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .club__lado{display:flex;flex-direction:column;gap:1rem}
 .club__lado .agenda{margin-top:0}
 .bote{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,5vw,5rem);align-items:center;background:#fff}
-.bote__lienzo{background:radial-gradient(120% 90% at 70% 20%,#fffdf6 0%,#efe9d6 60%,#e2dbc2 100%);border-radius:var(--r);aspect-ratio:4/5;display:grid;place-items:center;padding:2rem}
-.bote__lienzo img{height:100%;width:auto;max-height:540px}
+.bote__lienzo{background:radial-gradient(120% 90% at 70% 20%,#fffdf6 0%,#efe9d6 60%,#e2dbc2 100%);border-radius:var(--r);height:580px;display:flex;align-items:center;justify-content:center;padding:2.2rem}
+.bote__lienzo img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .bote__texto>p{font-size:1.05rem}
 .bote__precio{font-size:.9rem!important;color:var(--gris);border-left:3px solid var(--oro);padding-left:.8rem}
 
@@ -251,7 +251,7 @@ figcaption{font-size:.78rem;color:var(--gris);margin-top:.6rem}
   .pruebas ul{grid-template-columns:1fr 1fr}
   .pala,.numero,.club,.incluye,.bote{grid-template-columns:1fr}
   .historia__capitulos{grid-template-columns:1fr;gap:1.6rem}
-  .pala__lienzo,.bote__lienzo{aspect-ratio:auto;height:440px}
+  .pala__lienzo,.bote__lienzo{height:440px}
   .pala__foto img{max-height:520px}
   .club__foto img{aspect-ratio:4/3;max-height:none}
   .rejilla{justify-self:stretch;max-width:none}
