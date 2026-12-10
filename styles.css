@@ -229,6 +229,7 @@ figcaption{font-size:.78rem;color:var(--gris);margin-top:.6rem}
   .pruebas ul{grid-template-columns:1fr 1fr}
   .pala,.numero,.club,.incluye{grid-template-columns:1fr}
   .pala__foto img{max-height:520px}
+  .club__foto img{aspect-ratio:4/3;max-height:none}
   .rejilla{justify-self:stretch;max-width:none}
   .pasos{grid-template-columns:1fr;gap:1rem;text-align:left;max-width:520px}
   .pasos::before{top:0;bottom:0;left:23px;right:auto;width:1px;height:auto}
