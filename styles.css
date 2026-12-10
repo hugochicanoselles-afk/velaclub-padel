@@ -248,6 +248,9 @@ figcaption{font-size:.78rem;color:var(--gris);margin-top:.6rem}
   body{font-size:16px}
   .boton--nav{display:none}
   .hero{min-height:88svh}
+  .hero .etiqueta{display:none}
+  .hero__titular{font-size:clamp(2.5rem,11vw,3.3rem)}
+  .hero__contenido{padding-top:calc(var(--aviso-h) + 88px)}
   .hero__contenido{padding-bottom:7.5rem}
   .hero__botones .boton{flex:1 1 100%}
   .pruebas ul{grid-template-columns:1fr;gap:1rem}
