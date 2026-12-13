@@ -169,7 +169,8 @@
           filasLegalesPala() +
           '<tr class="total"><th scope="row">Hoy pagarías</th><td>50 € de señal</td></tr>' +
           '</tbody></table>' +
-          '<p style="margin-top:1rem">En la tienda real, la preventa empieza en febrero de 2027, antes de la apertura del 1 de marzo. La edición no se reedita.</p>' + BOTON_OK;
+          '<p style="margin-top:1rem">En la tienda real, la preventa empieza en febrero de 2027, antes de la apertura del 1 de marzo. La edición no se reedita.</p>' +
+          (datos.numero ? '<div class="modal__botones"><button class="boton boton--oro" type="button" data-add="pala" data-numero="' + datos.numero + '">Añadir el ' + datos.numero + ' a la cesta</button> ' + BOTON_OK + '</div>' : BOTON_OK);
 
       case "ropa":
         var precio = parseFloat(datos.precio || "0");
@@ -235,6 +236,115 @@
       abrir(contenidoSim(b.dataset.sim, { prenda: b.dataset.prenda, precio: b.dataset.precio }));
     });
   });
+
+  /* ---------- Cesta (simulada: se guarda solo en este navegador) ---------- */
+  var PRECIO = 350, SENAL = 50, MAX = 4, CLAVE = "velaCesta";
+  var cesta = [];
+  try { cesta = JSON.parse(localStorage.getItem(CLAVE) || "[]"); } catch (e) { cesta = []; }
+  if (!Array.isArray(cesta)) cesta = [];
+  var dlgCesta = $("#cesta"), lista = $("#cestaLista"), cuenta = $("#cuenta");
+  var eur2 = function (x) { return x.toFixed(2).replace(".", ",").replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; };
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(cesta)); } catch (e) {} }
+  function enCesta(t) { return cesta.some(function (i) { return i.numero === t; }); }
+  function libres(propio) {
+    var r = [];
+    for (var n = 1; n <= 100; n++) {
+      var t = tres(n);
+      if (RESERVADOS.indexOf(n) !== -1) continue;
+      if (t !== propio && enCesta(t)) continue;
+      r.push(t);
+    }
+    return r;
+  }
+  function pintarCesta() {
+    var n = cesta.length;
+    cuenta.textContent = n; cuenta.hidden = !n;
+    $("#abrirCesta").setAttribute("aria-label", "Abrir la cesta (" + n + (n === 1 ? " producto)" : " productos)"));
+    $("#cestaVacia").hidden = !!n; $("#cestaPie").hidden = !n;
+    lista.innerHTML = cesta.map(function (it, i) {
+      var opts = '<option value="">Elige tu número</option>' + libres(it.numero).map(function (t) {
+        return '<option' + (t === it.numero ? ' selected' : '') + '>' + t + '</option>';
+      }).join("");
+      return '<li class="item"><img src="img/pala-3d-frente.png?v=1" alt="">' +
+        '<div><p class="item__tit">Pala VELA Control</p><p class="item__sub">Edición 001 · ' + (it.numero ? 'n.º ' + it.numero + '/100' : 'sin número todavía') + '</p>' +
+        '<label><span class="sr">Número de la pala</span><select data-i="' + i + '">' + opts + '</select></label></div>' +
+        '<div><p class="item__precio">350 €</p><button class="item__quitar" type="button" data-quitar="' + i + '">Quitar</button></div></li>';
+    }).join("");
+    var total = n * PRECIO, base = total / 1.21;
+    $("#cestaTotales").innerHTML =
+      '<dt>Subtotal (' + n + (n === 1 ? ' pala' : ' palas') + ')</dt><dd>' + eur2(total) + '</dd>' +
+      '<dt>Envío a la península</dt><dd>Gratis</dd>' +
+      '<dt>IVA incluido (21 %)</dt><dd>' + eur2(total - base) + '</dd>' +
+      '<dt class="t-total">Total</dt><dd class="t-total">' + eur2(total) + '</dd>' +
+      '<dt class="t-hoy">Hoy, señal de preventa</dt><dd class="t-hoy">' + eur2(n * SENAL) + '</dd>' +
+      '<dt>Al enviarte ' + (n === 1 ? 'la pala' : 'las palas') + '</dt><dd>' + eur2(n * (PRECIO - SENAL)) + '</dd>';
+    var falta = cesta.some(function (i) { return !i.numero; }), pagar = $("#cestaPagar");
+    pagar.disabled = falta; pagar.textContent = falta ? "Elige el número de cada pala" : "Reservar con señal";
+    $$(".num").forEach(function (b) {
+      var en = enCesta(b.dataset.numero);
+      b.classList.toggle("is-cesta", en);
+      if (!b.dataset.reservado) b.setAttribute("aria-label", "Número " + b.dataset.numero + (en ? ", en tu cesta" : ", libre"));
+    });
+  }
+  function abrirCesta() {
+    pintarCesta();
+    if (typeof dlgCesta.showModal === "function") { if (!dlgCesta.open) dlgCesta.showModal(); }
+    else dlgCesta.setAttribute("open", "");
+  }
+  function cerrarCesta() {
+    if (dlgCesta.open && typeof dlgCesta.close === "function") dlgCesta.close(); else dlgCesta.removeAttribute("open");
+  }
+  function anadir(numero) {
+    if (modal.open || modal.hasAttribute("open")) cerrar();
+    if (numero && enCesta(numero)) { abrirCesta(); return; }
+    if (cesta.length >= MAX) { abrirCesta(); return; }
+    cesta.push({ numero: numero || null }); guardar(); pintarCesta();
+    cuenta.classList.remove("is-salto"); void cuenta.offsetWidth; cuenta.classList.add("is-salto");
+    abrirCesta();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("[data-add]");
+    if (a) { anadir(a.dataset.numero || null); return; }
+    if (e.target.closest("[data-cerrar-cesta]")) { cerrarCesta(); return; }
+    var q = e.target.closest("[data-quitar]");
+    if (q) { cesta.splice(+q.dataset.quitar, 1); guardar(); pintarCesta(); }
+  });
+  dlgCesta.addEventListener("click", function (e) { if (e.target === dlgCesta) cerrarCesta(); });
+  lista.addEventListener("change", function (e) {
+    var s = e.target.closest("select"); if (!s) return;
+    cesta[+s.dataset.i].numero = s.value || null; guardar(); pintarCesta();
+  });
+  $("#abrirCesta").addEventListener("click", abrirCesta);
+  $("#cestaPagar").addEventListener("click", function () {
+    var n = cesta.length, nums = cesta.map(function (i) { return "n.º " + i.numero; }).join(", ");
+    cerrarCesta();
+    abrir('<h2 id="modalTitulo">Reserva <em>simulada</em></h2>' + AVISO_SIM +
+      '<table class="resumen"><tbody>' +
+      '<tr><th scope="row">' + (n === 1 ? 'Pala' : 'Palas') + '</th><td>Pala VELA Control · edición 001 · ' + nums + '</td></tr>' +
+      '<tr><th scope="row">Total</th><td>' + eur2(n * PRECIO) + ' (IVA incluido, envío gratis)</td></tr>' +
+      '<tr><th scope="row">Hoy pagarías</th><td>' + eur2(n * SENAL) + ' de señal</td></tr>' +
+      '<tr class="total"><th scope="row">Al enviarte ' + (n === 1 ? 'la pala' : 'las palas') + '</th><td>' + eur2(n * (PRECIO - SENAL)) + '</td></tr>' +
+      '</tbody></table>' +
+      '<h3>Lo que pasaría en la tienda real</h3><ol>' +
+      '<li>Pagarías la señal en la pasarela segura de la tienda (aquí no existe).</li>' +
+      '<li>Te llegaría la confirmación con tu número reservado.</li>' +
+      '<li>La preventa empieza en febrero de 2027 y las palas salen desde el 1 de marzo.</li>' +
+      '<li>Desde que la recibes, tienes 14 días para devolverla sin explicaciones.</li></ol>' + BOTON_OK);
+  });
+  pintarCesta();
+
+  /* ---------- Vídeo-reseñas: solo se cargan y suenan cuando se ven ---------- */
+  var vres = $$(".vres video");
+  if ("IntersectionObserver" in window && vres.length) {
+    var ioV = new IntersectionObserver(function (ents) {
+      ents.forEach(function (en) {
+        var v = en.target;
+        if (en.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else v.pause();
+      });
+    }, { threshold: 0.5 });
+    vres.forEach(function (v) { ioV.observe(v); });
+  }
 
   /* ---------- Textos legales ---------- */
   var LEGAL = {

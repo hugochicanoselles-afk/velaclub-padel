@@ -20,7 +20,8 @@
   <link rel="preconnect" href="https://videos.pexels.com" crossorigin>
   <link rel="preconnect" href="https://images.pexels.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -40,8 +41,13 @@
     <a href="#numero">Tu número</a>
     <a href="#historia">Historia</a>
     <a href="#club">El Club</a>
+    <a href="#resenas">Reseñas</a>
     <a href="#preguntas">Preguntas</a>
   </nav>
+  <button class="nav__cesta" id="abrirCesta" type="button" aria-label="Abrir la cesta (0 productos)">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <span class="nav__cuenta" id="cuenta" hidden>0</span>
+  </button>
   <a class="boton boton--nav" href="#numero">Reservar</a>
 </header>
 
@@ -97,38 +103,46 @@
 </section>
 
 <!-- 4. EL PRODUCTO -->
-<section class="pala" id="pala">
-  <figure class="pala__foto">
-    <div class="pala__lienzo"><img src="img/pala.svg?v=1" alt="Ilustración de la pala VELA Control: cara verde y marfil, hoja de la marca y el número 007 de 100 grabado en el marco" width="420" height="780"></div>
-    <figcaption>Ilustración del diseño. La pala real se fotografiará con el primer prototipo.</figcaption>
-  </figure>
-  <div class="pala__texto">
-    <p class="etiqueta">La pala</p>
-    <h2>Para colocar la bola,<br><em>no para reventarla.</em></h2>
-    <p class="intro">Es redonda, de control y está pensada para el jugador de club que gana los puntos con la cabeza: buscando la esquina, no la pared de fondo.</p>
-    <ul class="ventajas">
-      <li><strong>Perdona más.</strong> El punto dulce queda bajo y centrado.</li>
-      <li><strong>Caras de fibra de carbono</strong> y núcleo de goma EVA.</li>
-      <li><strong>Tu número grabado</strong> en el marco, del 001 al 100.</li>
-      <li><strong>Revisada una a una</strong> antes de salir. Si tiene un defecto, no sale.</li>
-    </ul>
-    <div class="precio">
-      <p class="precio__cifra">350&nbsp;€</p>
-      <p class="precio__nota">IVA y envío incluidos<br>Sin descuentos, nunca</p>
-      <a class="boton boton--verde" href="#numero">Elegir mi número</a>
+<section class="giro" id="pala" aria-labelledby="giro-titulo">
+  <div class="giro__pin">
+    <canvas class="giro__lienzo" id="pala3d" role="img" aria-label="Modelo 3D de la pala VELA Control girando: cara verde y marfil, agujeros, marco de carbono con el número 007 de 100 grabado y mango con overgrip"></canvas>
+    <img class="giro__plano" id="palaPlano" src="img/pala.svg?v=1" alt="Ilustración de la pala VELA Control" hidden>
+    <div class="giro__paso giro__paso--intro" data-paso="0">
+      <p class="etiqueta etiqueta--oro">La pala · modelo 3D</p>
+      <h2 id="giro-titulo">Para colocar la bola,<br><em>no para reventarla.</em></h2>
+      <p>Baja despacio: la pala gira y te enseña, pieza a pieza, por qué es distinta.</p>
+      <span class="giro__raton" aria-hidden="true"></span>
     </div>
-    <details class="ficha">
-      <summary>Ficha técnica</summary>
-      <dl>
-        <dt>Forma</dt><dd>Redonda, de control</dd>
-        <dt>Caras</dt><dd>Fibra de carbono</dd>
-        <dt>Núcleo</dt><dd>Goma EVA</dd>
-        <dt>Marco</dt><dd>Reforzado</dd>
-        <dt>Peso objetivo</dt><dd>360–370 g (a confirmar con la fábrica)</dd>
-        <dt>Fabricación</dt><dd>España</dd>
-      </dl>
-    </details>
+    <div class="giro__paso" data-paso="1"><span class="giro__n">01</span><h3>Redonda, <em>de control</em></h3><p>El punto dulce queda bajo y centrado. Perdona más los golpes que no salen perfectos.</p></div>
+    <div class="giro__paso" data-paso="2"><span class="giro__n">02</span><h3>Carbono <em>en las dos caras</em></h3><p>Delante, verde y marfil con un filete dorado. Detrás, la hoja de VELA. Sin logotipos gigantes.</p></div>
+    <div class="giro__paso" data-paso="3"><span class="giro__n">03</span><h3>Núcleo de goma EVA, <em>marco reforzado</em></h3><p>Dentro va goma EVA, el núcleo típico de las palas de control. El marco, de carbono, va reforzado.</p></div>
+    <div class="giro__paso" data-paso="4"><span class="giro__n">04</span><h3>Tu número, <em>grabado</em></h3><p>En el marco, del 001 al 100. Cuando se acaban, la edición se cierra: nadie más tendrá el tuyo.</p></div>
+    <div class="giro__paso" data-paso="5"><span class="giro__n">05</span><h3>Hecha en España, <em>revisada una a una</em></h3><p>Si tiene un defecto, no sale. 350&nbsp;€ con IVA y envío. Sin descuentos, nunca.</p>
+      <div class="giro__botones"><button class="boton boton--oro" type="button" data-add="pala">Añadir a la cesta</button><a class="boton boton--linea" href="#numero">Elegir mi número</a></div></div>
+    <p class="giro__pie">Modelo 3D del diseño. La pala real se fotografiará con el primer prototipo.</p>
+    <div class="giro__progreso" aria-hidden="true"><span id="giroBarra"></span></div>
   </div>
+</section>
+
+<!-- 2b. COMPRA -->
+<section class="compra" id="comprar" aria-labelledby="compra-titulo">
+  <div class="compra__info">
+    <img class="compra__mini" src="img/pala-3d-frente.png?v=1" alt="Render 3D de la pala VELA Control de frente" width="300" height="420" loading="lazy">
+    <div>
+      <p class="etiqueta">Edición 001 · preventa en febrero de 2027</p>
+      <h2 id="compra-titulo">Pala VELA <em>Control</em></h2>
+      <p class="compra__precio">350&nbsp;€ <span>IVA y envío incluidos · Sin descuentos, nunca</span></p>
+      <div class="compra__botones"><button class="boton boton--verde" type="button" data-add="pala">Añadir a la cesta</button><a class="boton boton--mini" href="#numero">Elegir mi número</a></div>
+    </div>
+  </div>
+  <dl class="compra__ficha">
+    <div><dt>Forma</dt><dd>Redonda, de control</dd></div>
+    <div><dt>Caras</dt><dd>Fibra de carbono</dd></div>
+    <div><dt>Núcleo</dt><dd>Goma EVA</dd></div>
+    <div><dt>Marco</dt><dd>Reforzado</dd></div>
+    <div><dt>Peso objetivo</dt><dd>360–370 g (a confirmar con la fábrica)</dd></div>
+    <div><dt>Fabricación</dt><dd>España</dd></div>
+  </dl>
 </section>
 
 <!-- 4. QUÉ INCLUYE (OFERTA) -->
@@ -219,6 +233,25 @@
   </div>
 </section>
 
+<!-- 8b. RESEÑAS -->
+<section class="resenas" id="resenas" aria-labelledby="resenas-titulo">
+  <div class="resenas__cab">
+    <p class="etiqueta">Reseñas</p>
+    <h2 id="resenas-titulo">Lo que contarán <em>los socios.</em></h2>
+    <p class="resenas__aviso"><strong>Todavía no hay reseñas reales:</strong> la pala sale en marzo de 2027. Lo de abajo son <strong>ejemplos simulados</strong> para el proyecto, para enseñar cómo funcionará: solo podrá opinar quien la haya comprado, cada reseña llevará su número de pala y publicaremos también las malas.</p>
+  </div>
+  <div class="resenas__videos">
+    <figure class="vres"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/4536893/padel-paleta-de-padel-4536893.jpeg?auto=compress&amp;w=480" data-src="https://videos.pexels.com/video-files/4536893/4536893-hd_720_1280_30fps.mp4" aria-label="Vídeo de ejemplo: pala y bola en la pista"></video><span class="vres__tag">Ejemplo simulado</span><figcaption><strong>«Mi primer partido»</strong><span>Vídeo-reseña de 30 s · formato</span></figcaption></figure>
+    <figure class="vres"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/33444758/pexels-photo-33444758.jpeg?auto=compress&amp;w=480" data-src="https://videos.pexels.com/video-files/33444758/14232217_1280_720_30fps.mp4" aria-label="Vídeo de ejemplo: partido de pádel visto desde arriba"></video><span class="vres__tag">Ejemplo simulado</span><figcaption><strong>«Un mes con el 023»</strong><span>Vídeo-reseña de 30 s · formato</span></figcaption></figure>
+    <figure class="vres"><video muted loop playsinline preload="none" poster="https://images.pexels.com/videos/32210388/drone-padel-padel-court-sport-32210388.jpeg?auto=compress&amp;w=480" data-src="https://videos.pexels.com/video-files/32210388/13737627_2560_1440_24fps.mp4" aria-label="Vídeo de ejemplo: pista de pádel desde un dron"></video><span class="vres__tag">Ejemplo simulado</span><figcaption><strong>«El torneo del Club»</strong><span>Vídeo-reseña de 30 s · formato</span></figcaption></figure>
+  </div>
+  <ul class="resenas__lista">
+    <li class="res"><p class="res__estrellas" aria-label="5 de 5 estrellas">★★★★★</p><p>«Elegí el 023 porque es el número de mi portal. La caja verde con la nota escrita a mano es un detalle que no esperaba.»</p><p class="res__quien">Ejemplo simulado · pala n.º 023</p></li>
+    <li class="res"><p class="res__estrellas" aria-label="4 de 5 estrellas">★★★★<span>★</span></p><p>«La probé en un partido en mi club antes de decidir. Para mi juego de fondo de pista me va bien; si jugara más en la red, quizá buscaría otra.»</p><p class="res__quien">Ejemplo simulado · pala n.º 041</p></li>
+    <li class="res"><p class="res__estrellas" aria-label="5 de 5 estrellas">★★★★★</p><p>«Pregunté por WhatsApp si me convenía una de control y me contestaron esa misma mañana, sin prisas por venderme nada.»</p><p class="res__quien">Ejemplo simulado · pala n.º 068</p></li>
+  </ul>
+</section>
+
 <!-- 9. SIN RIESGO -->
 <section class="riesgo" aria-labelledby="riesgo-titulo">
   <h2 id="riesgo-titulo">Decide <em>sin riesgo.</em></h2>
@@ -273,7 +306,8 @@
       <li>Vídeo 02 · El vino — <a href="https://www.pexels.com/video/a-glass-of-red-liquid-is-being-poured-into-a-cup-19826636/" rel="noopener" target="_blank">Kmeel.com Videos (Pexels)</a></li>
       <li>Vídeo 03 · Las tapas — <a href="https://www.pexels.com/video/professional-jamon-iberico-carving-technique-37326564/" rel="noopener" target="_blank">Frederick Adegoke Snr. (Pexels)</a></li>
       <li>Vídeo 04 · El pádel — <a href="https://www.pexels.com/video/aerial-view-of-exciting-padel-match-33444758/" rel="noopener" target="_blank">UsaOne Ell (Pexels)</a></li>
-      <li>Pala VELA y bote de pelotas — ilustraciones propias del proyecto</li>
+      <li>Vídeos de ejemplo de reseñas — <a href="https://www.pexels.com/video/tennis-racket-4536893/" rel="noopener" target="_blank">Lluis Aragones</a>, <a href="https://www.pexels.com/video/aerial-view-of-exciting-padel-match-33444758/" rel="noopener" target="_blank">UsaOne Ell</a> y <a href="https://www.pexels.com/video/aerial-view-of-padel-court-match-in-play-32210388/" rel="noopener" target="_blank">Gianluca Guidi</a> (Pexels)</li>
+      <li>Pala VELA: modelo 3D propio hecho con Three.js · Bote de pelotas: ilustración propia</li>
     </ul>
   </details>
   <p class="pie__fin">Proyecto académico de Simulación Empresarial · 2.º de Administración y Finanzas · IES San Isidro · Tienda simulada</p>
@@ -285,11 +319,28 @@
   <a class="boton boton--oro" href="#numero" tabindex="-1">Elegir número</a>
 </div>
 
+<dialog class="cesta" id="cesta" aria-labelledby="cestaTitulo">
+  <div class="cesta__panel">
+    <div class="cesta__cab"><h2 id="cestaTitulo">Tu <em>cesta</em></h2><button class="cesta__cerrar" type="button" data-cerrar-cesta aria-label="Cerrar la cesta">×</button></div>
+    <p class="cesta__sim"><strong>Tienda simulada.</strong> Puedes probar la cesta: no se cobra nada ni se pide ningún dato.</p>
+    <div class="cesta__vacia" id="cestaVacia"><p>Tu cesta está vacía.</p><button class="boton boton--verde" type="button" data-add="pala">Añadir la pala</button></div>
+    <ul class="cesta__lista" id="cestaLista"></ul>
+    <div class="cesta__pronto"><img src="img/bote.svg?v=1" alt="" width="40" height="74"><p><strong>Bote de pelotas con tu nombre</strong><span>Próximamente. Te lo enseñaremos en cuanto tengamos el precio.</span></p></div>
+    <div class="cesta__pie" id="cestaPie">
+      <dl class="cesta__totales" id="cestaTotales"></dl>
+      <button class="boton boton--oro cesta__pagar" id="cestaPagar" type="button">Reservar con señal</button>
+      <p class="cesta__nota">Envío gratis · 14 días para devolverla · 3 años de garantía · Entrada al Club VELA incluida</p>
+    </div>
+  </div>
+</dialog>
+
 <dialog class="modal" id="modal" aria-labelledby="modalTitulo">
   <button class="modal__cerrar" id="modalCerrar" type="button" aria-label="Cerrar">×</button>
   <div id="modalCuerpo"></div>
 </dialog>
 
-<script src="main.js?v=9"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="main.js?v=10"></script>
+<script type="module" src="giro.js?v=1"></script>
 </body>
 </html>
